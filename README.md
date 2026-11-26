@@ -10,9 +10,9 @@ Vous êtes le contrôleur d'approche de LFAT (piste 31). Trois sortes de vols ar
 
 | Vol | Symbole | Ce qu'il faut faire |
 | --- | --- | --- |
-| **ARR** (arrivée) | losange cyan | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
-| **DEP** (départ) | triangle lavande | Rien, sauf en cas de conflit : il décolle et suit seul sa route vers sa porte |
-| **OUT** (transit) | carré vert | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
+| **ARR** (arrivée) | losange vert | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
+| **DEP** (départ) | carré blanc | Rien, sauf en cas de conflit : il décolle et suit seul sa route vers sa porte |
+| **OUT** (transit) | carré bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
 
 ### Atterrir
 
@@ -42,6 +42,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Journal de bord | Bouton « Journal » | `J` |
 | Pause / accélérer le temps | Boutons du haut | `Espace` / `F` |
 | Couper le son | Bouton « SON » | `M` |
+| Fin de service | Bouton « Fin de service » (barre du haut, pause ou journal) | — |
 
 Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 280, descendez 3000 ft, autorisé ILS 31 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 280, descend 3000 ft, autorisé ILS 31, AFR123 »*), avec un bruit de squelch radio.
 
@@ -58,13 +59,13 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 | Conflit TCAS | −5 par seconde |
 | Avion dans une cellule orageuse (CB) | −2 par seconde |
 
-Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (dans la pause ou le journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur.
+Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur.
 
 ## Technique
 
 - Un seul fichier `index.html` : HTML, CSS et JavaScript, dessin en Canvas 2D.
 - Tous les sons (squelch radio, bip d'arrivée sur fréquence, alarme TCAS…) sont synthétisés avec la Web Audio API, sans aucun fichier audio.
-- Affichage inspiré d'Aurora (IVAO) : étiquettes compactes (`EZY19B` / `050↓020 180KT`), anneaux tous les 5 NM, graduations ILS tous les 2 NM, historique de 4 positions, type réel et code transpondeur dans le panneau.
-- Aucune dépendance, à part deux polices Google Fonts (Chakra Petch et Share Tech Mono). Sans connexion, le jeu utilise les polices du système.
+- Thème inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
+- Aucune dépendance, à part deux polices Google Fonts (IBM Plex Sans et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
 
 Pour jouer hors ligne, téléchargez `index.html` et ouvrez-le dans votre navigateur.
