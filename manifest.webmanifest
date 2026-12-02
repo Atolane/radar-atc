@@ -1,0 +1,20 @@
+{
+  "name": "Radar ATC — Contrôle d'approche",
+  "short_name": "Radar ATC",
+  "description": "Jeu de contrôle aérien radar dans l'esprit IVAO Aurora : guidez les arrivées sur l'ILS, faites sortir les départs et gardez la séparation.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#141920",
+  "theme_color": "#0F1318",
+  "categories": ["games", "simulation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

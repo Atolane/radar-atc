@@ -4,6 +4,18 @@ Un jeu de contrôle aérien en 2D dans l'esprit d'IVAO : un scope radar à phosp
 
 **▶ Jouer en ligne : https://atolane.github.io/radar-atc/**
 
+## Installer l'application
+
+Radar ATC s'installe comme une vraie application depuis le lien ci-dessus (PWA) : icône sur l'écran d'accueil, ouverture en plein écran sans barre de navigateur, et jeu **hors ligne** après la première ouverture.
+
+| Appareil | Comment faire |
+| --- | --- |
+| Android (Chrome) | Bouton **Installer l'application** sur l'écran d'accueil du jeu, ou menu ⋮ ▸ *Installer l'application* |
+| iPhone / iPad (Safari) | Bouton **Partager** ▸ *Sur l'écran d'accueil* |
+| Ordinateur (Chrome, Edge) | Icône d'installation à droite de la barre d'adresse |
+
+L'application se met à jour toute seule : à la prochaine ouverture avec du réseau, elle récupère la dernière version.
+
 ## Le principe
 
 Vous êtes le contrôleur d'approche de LFAT (piste 31). Trois sortes de vols arrivent sur votre fréquence :
@@ -68,4 +80,6 @@ Le **Journal de bord** liste en direct chaque vol traité : résultat, points, c
 - Thème inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
 - Aucune dépendance, à part deux polices Google Fonts (IBM Plex Sans et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
 
-Pour jouer hors ligne, téléchargez `index.html` et ouvrez-le dans votre navigateur.
+- Application installable : `manifest.webmanifest` (nom, icônes, plein écran) et `sw.js` (service worker : cache hors ligne, page du jeu rechargée depuis le réseau en priorité pour recevoir les mises à jour).
+
+Sans installation, vous pouvez aussi télécharger `index.html` et l'ouvrir dans votre navigateur.
