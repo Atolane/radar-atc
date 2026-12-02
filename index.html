@@ -1598,7 +1598,8 @@ async function shareResult(){
  if(blob){try{const f=new File([blob],'radar-atc-bilan.png',{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:shareText,title:'Radar ATC'});return}}catch(e){if(e&&e.name==='AbortError')return}}
  const url=blob?URL.createObjectURL(blob):c.toDataURL('image/png');
- $('shImg').src=url;$('shDl').href=url;$('shMsg').textContent='';show('oShare',true);
+ let framed=true;try{framed=window.self!==window.top}catch(e){}
+ $('shImg').src=url;$('shDl').href=url;$('shDl').hidden=framed;$('shMsg').textContent=framed?"Appui long ou clic droit sur l'image pour l'enregistrer.":'';show('oShare',true);
 }
 $('bShare').addEventListener('click',shareResult);
 $('shClose').addEventListener('click',()=>show('oShare',false));
