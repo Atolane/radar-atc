@@ -1247,11 +1247,12 @@ function updatePanel(){
  const sr=spdRange(p),sk=sr.min+'-'+sr.max;if(el.sSpd._r!==sk){el.sSpd._r=sk;el.sSpd.min=sr.min;el.sSpd.max=sr.max;el.sSpd._v=null}
  const kv=String(clamp(p.tKt,sr.min,sr.max));if(el.sSpd._v!==kv){el.sSpd._v=kv;el.sSpd.value=kv}
  segBtns.forEach((b,i)=>setC(b,'on',p.tKt===spdPreset(p,i)&&!ils));
- const dis=ils;
+ const nd2=deaf(p),dis=ils||nd2;
  for(const b of[...segBtns,...hBtns,...aBtns,...kBtns,el.sHdg,el.sAlt,el.sSpd])if(b._d!==dis){b._d=dis;b.disabled=dis}
  setH(el.pChk,!arr);setH(el.bGa,!ils);setH(el.bIls,!arr);setH(el.bDirect,ils);setH(el.bHold,ils);
  setC(el.pHead,'arr',arr);setC(el.pHead,'dep',p.kind==='DEP');setC(el.pHead,'out',p.kind==='OUT');
- if(el.bIls._d!==ils){el.bIls._d=ils;el.bIls.disabled=ils}
+ if(el.bIls._d!==(ils||nd2)){el.bIls._d=ils||nd2;el.bIls.disabled=ils||nd2}
+ for(const b of[el.bDirect,el.bHold])if(b._d!==nd2){b._d=nd2;b.disabled=nd2}
  setT(el.bHold,p.hold?'Quitter l\'attente':'Attente (Hold)');setC(el.bHold,'on',p.hold);
  if(arr){
   const c=ils?{clr:1,alt:1,hdg:1,axe:1}:captureOk(p);
@@ -1272,11 +1273,11 @@ hBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{const d=+b.dataset.h;doH
 aBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setAlt(p,p.tAlt+ +b.dataset.a);sayAlt(p)})));
 segBtns.forEach((b,i)=>b.addEventListener('click',()=>cmd(p=>{setSpeed(p,i);sayKt(p)})));
 kBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setKt(p,p.tKt+ +b.dataset.k);sayKt(p)})));
-el.sSpd.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){setKt(p,+el.sSpd.value);sayKt(p);el.sSpd._v=el.sSpd.value;updatePanel()}});
+el.sSpd.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sSpd._v=null;updatePanel();return}if(p&&p.state==='fly'){setKt(p,+el.sSpd.value);sayKt(p);el.sSpd._v=el.sSpd.value;updatePanel()}});
 el.sSpd.addEventListener('change',()=>SFX.ack());
-el.sHdg.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){doHdg(p,+el.sHdg.value,0);el.sHdg._v=el.sHdg.value;updatePanel()}});
+el.sHdg.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sHdg._v=null;updatePanel();return}if(p&&p.state==='fly'){doHdg(p,+el.sHdg.value,0);el.sHdg._v=el.sHdg.value;updatePanel()}});
 el.sHdg.addEventListener('change',()=>SFX.ack());
-el.sAlt.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){setAlt(p,+el.sAlt.value);sayAlt(p);el.sAlt._v=el.sAlt.value;updatePanel()}});
+el.sAlt.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sAlt._v=null;updatePanel();return}if(p&&p.state==='fly'){setAlt(p,+el.sAlt.value);sayAlt(p);el.sAlt._v=el.sAlt.value;updatePanel()}});
 el.sAlt.addEventListener('change',()=>SFX.ack());
 el.bDirect.addEventListener('click',()=>cmd(p=>{if(p.mission==='ARR')setDirect(p,'IF');else setRoute(p)}));
 el.bHold.addEventListener('click',()=>cmd(toggleHold));
