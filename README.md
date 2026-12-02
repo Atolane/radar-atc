@@ -22,9 +22,9 @@ Vous êtes le contrôleur d'approche de LFAT (piste 31). Trois sortes de vols ar
 
 | Vol | Symbole | Ce qu'il faut faire |
 | --- | --- | --- |
-| **ARR** (arrivée) | losange vert | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
-| **DEP** (départ) | carré blanc | Rien, sauf en cas de conflit : il décolle et suit seul sa route vers sa porte |
-| **OUT** (transit) | carré bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
+| **ARR** (arrivée) | petit avion vert | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
+| **DEP** (départ) | petit avion blanc | Rien, sauf en cas de conflit : il décolle et suit seul sa route vers sa porte |
+| **OUT** (transit) | petit avion bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
 
 ### Atterrir
 
