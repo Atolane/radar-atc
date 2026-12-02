@@ -370,7 +370,8 @@ const SEP_H=3,TA_H=5,SEP_V=1000,COL_H=.6,COL_V=400,GATE_HALF=7,ALT_MIN=2000,ALT_
 const r10=v=>Math.round(v/10)*10;
 const SPD_MIN=130,SPD_MAX=320;
 const spdRange=p=>({min:SPD_MIN,norm:r10(TYPES[p.type].v*KT),max:SPD_MAX});
-const spdPreset=(p,i)=>{const k=TYPES[p.type].v*KT;return[r10(k*.7),r10(k),r10(k*1.3)][i]};
+const SPD_PRESETS=[130,170,250];
+const spdPreset=(p,i)=>SPD_PRESETS[i];
 const burnOf=p=>{const m=p.tKt/(TYPES[p.type].v*KT);return m<1?1-(1-m)*.5:m};
 const TYPES={
  L:{name:'Liner',codes:['A320','B738','A321','A20N','B38M'],v:.62,turn:11,climb:320,cap:340},
@@ -631,7 +632,7 @@ function toggleIls(p){
  p.cleared=!p.cleared;radio(p,'ils',p.cleared?'autorisé ILS 31':'annulez l\'autorisation ILS');
 }
 function goAround(p,auto){
- p.state='fly';p.cleared=false;p.hold=false;p.direct=null;p.tAlt=3000;p.tHdg=RWY;p.turnDir=0;p.tKt=spdRange(p).norm;
+ p.state='fly';p.cleared=false;p.hold=false;p.direct=null;p.tAlt=3000;p.tHdg=RWY;p.turnDir=0;p.tKt=spdPreset(p,1);
  p.rad={};radio(p,'nav','remettez les gaz, cap 310');radio(p,'alt','montez 3000 ft');
  toast(`${p.cs} : remise des gaz${auto?' (instable)':''}`,'warn');SFX.warn();
 }

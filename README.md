@@ -48,7 +48,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Donner un cap | Glisser depuis l'avion (vecteur façon Aurora) | `←` `→` (±5°, `Maj` pour ±15°) |
 | Direct sur une balise | Relâcher le glissement sur ALPHA, BRAVO ou CHARLIE | — |
 | Altitude (2000 à 10 000 ft) | Panneau | `↑` `↓` |
-| Vitesse en nœuds | Panneau : curseur de 130 à 320 kt, ±10 kt, ou Lente / Normale / Rapide | `+` `−` (±10 kt), `1` `2` `3` |
+| Vitesse en nœuds | Panneau : curseur de 130 à 320 kt, ±10 kt, ou Lente 130 / Normale 170 / Rapide 250 | `+` `−` (±10 kt), `1` `2` `3` |
 | Autorisé ILS | Panneau | `C` |
 | Attente (Hold) | Panneau | `H` |
 | Journal de bord | Bouton « Journal » | `J` |
