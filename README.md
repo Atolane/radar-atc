@@ -18,11 +18,21 @@ L'application se met à jour toute seule : à la prochaine ouverture avec du ré
 
 ## Le principe
 
-Vous êtes le contrôleur d'approche de LFAT (piste 31). Trois sortes de vols arrivent sur votre fréquence :
+Vous êtes le contrôleur d'approche d'un vrai aérodrome du Grand Est, à choisir au début :
+
+| Aérodrome | Piste en service | Approche | Points de report |
+| --- | --- | --- | --- |
+| **Chambley** (LFJY) | 23 (2100 m) | RNP 23 (IF IJY23, FAF FJY23) | MTZ, JY400, LFJL |
+| **Metz-Nancy-Lorraine** (LFJL) | 22 (3050 m) | ILS 22 (FAP 22) | MTZ, LFJY, NANCY |
+| **Strasbourg-Entzheim** (LFST) | 23 (2400 m) | ILS 23 (IF 23, FAP) | STB28, STS40, TL054 |
+
+Orientation des pistes, longueurs, points d'approche, points de report et fréquences viennent de l'AIP France (SIA). Les distances des points de report sont raccourcies pour tenir à l'écran, mais leur direction est respectée. Chambley n'a en réalité qu'une fréquence d'auto-information (A/A 120.405) : dans le jeu, on imagine un service d'approche. La météo affichée est fictive.
+
+Trois sortes de vols arrivent sur votre fréquence :
 
 | Vol | Symbole | Ce qu'il faut faire |
 | --- | --- | --- |
-| **ARR** (arrivée) | petit avion vert | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
+| **ARR** (arrivée) | petit avion vert | L'amener sur l'axe d'approche et lui donner l'autorisation d'approche |
 | **DEP** (départ) | petit avion blanc | L'autoriser à décoller quand la piste est libre ; il suit ensuite seul sa route vers sa porte |
 | **OUT** (transit) | petit avion bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
 
@@ -37,7 +47,7 @@ Le meilleur score est gardé séparément pour chaque niveau.
 
 ### Décoller
 
-Les départs attendent au point d'arrêt de la piste 31. Touchez-les (sur le radar ou dans la liste de trafic) puis **Autorisé décollage** (touche `T`).
+Les départs attendent au point d'arrêt de la piste en service. Touchez-les (sur le radar ou dans la liste de trafic) puis **Autorisé décollage** (touche `T`).
 Attendez qu'aucune arrivée ne soit à moins de 3 NM du seuil et que le départ précédent soit parti depuis 20 s : sinon l'arrivée doit remettre les gaz (−50) ou les départs sont trop rapprochés (−20). Un départ qui attend plus de 1 min 30 coûte des points.
 
 ### Urgences
@@ -54,11 +64,11 @@ Posé avant la fin de son compte à rebours, un vol prioritaire rapporte +200 au
 
 ### Atterrir
 
-1. Appuyez sur **Autorisé ILS** (ou la touche `C`).
-2. Amenez l'avion vers l'axe ILS (les pointillés cyan) à **2000 ou 3000 ft**, avec moins de **45°** d'écart avec le cap 310°.
+1. Appuyez sur **Autorisé ILS 22 / ILS 23 / RNP 23** selon l'aérodrome (ou la touche `C`).
+2. Amenez l'avion vers l'axe d'approche (les pointillés cyan) à **2000 ou 3000 ft**, avec moins de **45°** d'écart avec le cap de la piste (230° à Chambley, 219° à Metz-Nancy, 229° à Strasbourg).
 3. L'avion capte l'axe, s'aligne, ralentit et se pose tout seul.
 
-Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (280° ou 340°) s'aimante et passe au vert.
+Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe s'aimante et passe au vert.
 
 ### Sécurité
 
@@ -77,7 +87,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Autoriser un décollage | Panneau d'un départ au sol | `T` |
 | Zoomer / se déplacer | Pincer à deux doigts ou molette ; glisser le fond du radar ; bouton « Vue complète » | — |
 | Vitesse en nœuds | Panneau : curseur de 130 à 320 kt, ±10 kt, ou Lente 130 / Normale 170 / Rapide 250 | `+` `−` (±10 kt), `1` `2` `3` |
-| Autorisé ILS | Panneau | `C` |
+| Autorisé approche (ILS / RNP) | Panneau | `C` |
 | Attente (Hold) | Panneau | `H` |
 | Journal de bord | Bouton « Journal » | `J` |
 | Pause / accélérer le temps | Boutons du haut | `Espace` / `F` |
@@ -85,7 +95,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Mode jour / nuit | Bouton soleil / lune (ou dans la pause) | `N` |
 | Fin de service | Bouton « Fin de service » (barre du haut, pause ou journal) | — |
 
-Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 280, descendez 3000 ft, autorisé ILS 31 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 280, descend 3000 ft, autorisé ILS 31, AFR123 »*), avec un bruit de squelch radio.
+Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 199, descendez 3000 ft, autorisé ILS 23 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 199, descend 3000 ft, autorisé ILS 23, AFR123 »*), avec un bruit de squelch radio.
 
 ## Score
 
@@ -111,7 +121,7 @@ Le **Journal de bord** liste en direct chaque vol traité : résultat, points, c
 - Tous les sons (squelch radio, bip d'arrivée sur fréquence, alarme TCAS…) sont synthétisés avec la Web Audio API, sans aucun fichier audio.
 - Mode nuit (par défaut) et mode jour clair, mémorisés.
 - Interface moderne : liste de trafic triée par urgence (bandeau de puces sur mobile) avec l'état de la piste, barre d'indicateurs, fiche de vol avec boussole de cap.
-- Radar inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
+- Radar inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe d'approche gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
 - Aucune dépendance, à part deux polices Google Fonts (Inter et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
 
 - Application installable : `manifest.webmanifest` (nom, icônes, plein écran) et `sw.js` (service worker : cache hors ligne, page du jeu rechargée depuis le réseau en priorité pour recevoir les mises à jour).
