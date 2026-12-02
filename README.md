@@ -1,6 +1,6 @@
 # Radar ATC
 
-Un jeu de contrôle aérien en 2D dans l'esprit d'IVAO : un scope radar à phosphore vert, une piste, quatre portes de sortie, et un ciel qui se remplit peu à peu. Il tient dans un seul fichier HTML, sans installation, et se joue sur ordinateur comme sur mobile.
+Un jeu de contrôle aérien en 2D dans l'esprit d'IVAO : un scope radar à phosphore vert, une piste, quatre vrais points de sortie, et un ciel qui se remplit peu à peu. Il tient dans un seul fichier HTML, sans installation, et se joue sur ordinateur comme sur mobile.
 
 **▶ Jouer en ligne : https://atolane.github.io/radar-atc/**
 
@@ -20,21 +20,21 @@ L'application se met à jour toute seule : à la prochaine ouverture avec du ré
 
 Vous êtes le contrôleur d'approche d'un vrai aérodrome du Grand Est, à choisir au début :
 
-| Aérodrome | Piste en service | Approche | Points de report |
-| --- | --- | --- | --- |
-| **Chambley** (LFJY) | 23 (2100 m) | RNP 23 (IF IJY23, FAF FJY23) | MTZ, JY400, LFJL |
-| **Metz-Nancy-Lorraine** (LFJL) | 22 (3050 m) | ILS 22 (FAP 22) | MTZ, LFJY, NANCY |
-| **Strasbourg-Entzheim** (LFST) | 23 (2400 m) | ILS 23 (IF 23, FAP) | STB28, STS40, TL054 |
+| Aérodrome | Piste en service | Approche | Points de report | Entrées / sorties |
+| --- | --- | --- | --- | --- |
+| **Chambley** (LFJY) | 23 (2100 m) | RNP 23 (IF IJY23, FAF FJY23) | MTZ, JY400, LFJL | DIK, PHALO, EPL, MMD |
+| **Metz-Nancy-Lorraine** (LFJL) | 22 (3050 m) | ILS 22 (FAP 22) | MTZ, LFJY, NANCY | DIK, PHALO, EPL, MMD |
+| **Strasbourg-Entzheim** (LFST) | 23 (2400 m) | ILS 23 (IF 23, FAP) | STB28, STS40, TL054 | STG48, SB052, TL053, ST820 |
 
-Orientation des pistes, longueurs, points d'approche, points de report et fréquences viennent de l'AIP France (SIA). Les distances des points de report sont raccourcies pour tenir à l'écran, mais leur direction est respectée. Chambley n'a en réalité qu'une fréquence d'auto-information (A/A 120.405) : dans le jeu, on imagine un service d'approche. La météo affichée est fictive.
+Orientation des pistes, longueurs, points d'approche, points de report et fréquences viennent de l'AIP France (SIA). Les distances des points de report sont raccourcies pour tenir à l'écran, mais leur direction est respectée. Les points d'entrée et de sortie sont placés sur le bord de l'écran dans leur vraie direction : exacte pour Strasbourg (coordonnées de l'AIP), approchée pour Chambley et Metz-Nancy (DIK au nord vers Diekirch, MMD à l'ouest, PHALO à l'est, EPL au sud). Chambley n'a en réalité qu'une fréquence d'auto-information (A/A 120.405) : dans le jeu, on imagine un service d'approche. La météo affichée est fictive.
 
 Trois sortes de vols arrivent sur votre fréquence :
 
 | Vol | Symbole | Ce qu'il faut faire |
 | --- | --- | --- |
 | **ARR** (arrivée) | petit avion vert | L'amener sur l'axe d'approche et lui donner l'autorisation d'approche |
-| **DEP** (départ) | petit avion blanc | L'autoriser à décoller quand la piste est libre ; il suit ensuite seul sa route vers sa porte |
-| **OUT** (transit) | petit avion bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
+| **DEP** (départ) | petit avion blanc | L'autoriser à décoller quand la piste est libre ; il suit ensuite seul sa route vers son point de sortie |
+| **OUT** (transit) | petit avion bleu clair | Le faire sortir par le point de sortie indiqué (par exemple MMD ou SB052) |
 
 ### Niveaux et tutoriel
 
@@ -82,7 +82,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe s
 | --- | --- | --- |
 | Ouvrir le panneau d'un avion | Clic ou appui simple sur l'avion, ou sur sa ligne dans la liste de trafic | `Tab` (avion suivant) |
 | Donner un cap | Glisser depuis l'avion (vecteur façon Aurora) | `←` `→` (±5°, `Maj` pour ±15°) |
-| Direct sur une balise | Relâcher le glissement sur ALPHA, BRAVO ou CHARLIE | — |
+| Direct sur une balise | Relâcher le glissement sur un point de report (MTZ, STB28…) | — |
 | Altitude (2000 à 10 000 ft) | Panneau | `↑` `↓` |
 | Autoriser un décollage | Panneau d'un départ au sol | `T` |
 | Zoomer / se déplacer | Pincer à deux doigts ou molette ; glisser le fond du radar ; bouton « Vue complète » | — |
@@ -103,10 +103,10 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 | --- | --- |
 | Atterrissage | +100 (+ bonus selon le carburant restant) |
 | Vol prioritaire (MAYDAY ou VIP) posé à temps | +200 (+ bonus carburant) |
-| Départ ou transit sorti par la bonne porte | +80 |
+| Départ ou transit sorti par le bon point de sortie | +80 |
 | Secteur propre : 3 vols réussis d'affilée sans incident | ×1.5 sur tous les points suivants |
 | Demi-tour d'une arrivée au bord de l'écran | −20 |
-| Sortie par la mauvaise porte | −60 |
+| Sortie ailleurs que par le point prévu | −60 |
 | Décollage avec une arrivée à moins de 3 NM | −50 |
 | Départs à moins de 20 s d'écart | −20 |
 | Départ qui attend plus de 1 min 30 | −0,4 par seconde |
@@ -114,6 +114,27 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 | Avion dans une cellule orageuse (CB) | −2 par seconde |
 
 Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur, par niveau. Le bouton **Revoir la partie** rejoue toute la partie en accéléré (×4, ×8, ×16), avec une frise des événements (atterrissages, alertes TCAS, erreurs) sur laquelle on peut se déplacer — idéal pour comprendre une collision. Le bouton **Partager le bilan** crée une image de votre partie (score, réussite, statistiques) à envoyer à vos amis. Sur Android, le téléphone vibre lors d'une alerte TCAS ou d'un accident.
+
+## Défi du jour
+
+Chaque jour, le bouton **Défi du jour** de l'écran d'accueil lance une partie identique pour tous les joueurs : même aérodrome (il change chaque jour), niveau Normal, même trafic (indicatifs, types, urgences), et **8 minutes** chrono. Le temps restant s'affiche en haut ; à zéro, le bilan tombe. Votre meilleur score du jour est gardé, et le partage indique qu'il s'agit du défi : idéal pour comparer avec vos amis.
+
+## Badges
+
+Dix badges à débloquer, visibles avec le bouton **Badges** de l'écran d'accueil. Un message s'affiche quand vous en gagnez un, et le bilan liste ceux de la partie.
+
+| Badge | Comment l'obtenir |
+| --- | --- |
+| Premier posé | Poser votre premier avion |
+| Secteur propre | Activer le multiplicateur ×1.5 |
+| Héros du MAYDAY | Poser un vol prioritaire avant la fin de son compte à rebours |
+| Radio silence | Poser ou faire sortir un avion NORDO sans alerte TCAS |
+| Ballet des départs | 5 décollages propres dans une même partie |
+| Sans faute | Finir un service avec au moins 10 vols, aucun raté, aucune alerte TCAS |
+| Tour du Grand Est | Poser un avion à Chambley, à Metz-Nancy et à Strasbourg |
+| Expert confirmé | 1000 points en niveau Expert |
+| Défi relevé | Terminer un défi du jour |
+| Marathon | Tenir 15 minutes de service |
 
 ## Technique
 
