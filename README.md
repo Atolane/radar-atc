@@ -44,7 +44,7 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 
 | Action | Souris / tactile | Clavier |
 | --- | --- | --- |
-| Ouvrir le panneau d'un avion | Clic ou appui simple | `Tab` (avion suivant) |
+| Ouvrir le panneau d'un avion | Clic ou appui simple sur l'avion, ou sur sa ligne dans la liste de trafic | `Tab` (avion suivant) |
 | Donner un cap | Glisser depuis l'avion (vecteur façon Aurora) | `←` `→` (±5°, `Maj` pour ±15°) |
 | Direct sur une balise | Relâcher le glissement sur ALPHA, BRAVO ou CHARLIE | — |
 | Altitude (2000 à 10 000 ft) | Panneau | `↑` `↓` |
@@ -77,8 +77,9 @@ Le **Journal de bord** liste en direct chaque vol traité : résultat, points, c
 
 - Un seul fichier `index.html` : HTML, CSS et JavaScript, dessin en Canvas 2D.
 - Tous les sons (squelch radio, bip d'arrivée sur fréquence, alarme TCAS…) sont synthétisés avec la Web Audio API, sans aucun fichier audio.
-- Thème inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
-- Aucune dépendance, à part deux polices Google Fonts (IBM Plex Sans et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
+- Interface moderne : liste de trafic triée par urgence (bandeau de puces sur mobile) avec l'état de la piste, barre d'indicateurs, fiche de vol avec boussole de cap.
+- Radar inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
+- Aucune dépendance, à part deux polices Google Fonts (Inter et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
 
 - Application installable : `manifest.webmanifest` (nom, icônes, plein écran) et `sw.js` (service worker : cache hors ligne, page du jeu rechargée depuis le réseau en priorité pour recevoir les mises à jour).
 
