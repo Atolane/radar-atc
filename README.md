@@ -23,8 +23,34 @@ Vous êtes le contrôleur d'approche de LFAT (piste 31). Trois sortes de vols ar
 | Vol | Symbole | Ce qu'il faut faire |
 | --- | --- | --- |
 | **ARR** (arrivée) | petit avion vert | L'amener sur l'axe ILS et lui donner l'autorisation d'atterrir |
-| **DEP** (départ) | petit avion blanc | Rien, sauf en cas de conflit : il décolle et suit seul sa route vers sa porte |
+| **DEP** (départ) | petit avion blanc | L'autoriser à décoller quand la piste est libre ; il suit ensuite seul sa route vers sa porte |
 | **OUT** (transit) | petit avion bleu clair | Le faire sortir par la porte indiquée (NORD, SUD, EST ou OUEST) |
+
+### Niveaux et tutoriel
+
+- **Tutoriel guidé** : un premier atterrissage puis un décollage, pas à pas.
+- **Découverte** : 3 à 5 avions, carburant large, pas d'orage, urgences rares.
+- **Normal** : 4 à 7 avions, orages, urgences de temps en temps.
+- **Expert** : 5 à 9 avions, carburant serré, orages fréquents, plus d'urgences.
+
+Le meilleur score est gardé séparément pour chaque niveau.
+
+### Décoller
+
+Les départs attendent au point d'arrêt de la piste 31. Touchez-les (sur le radar ou dans la liste de trafic) puis **Autorisé décollage** (touche `T`).
+Attendez qu'aucune arrivée ne soit à moins de 3 NM du seuil et que le départ précédent soit parti depuis 20 s : sinon l'arrivée doit remettre les gaz (−50) ou les départs sont trop rapprochés (−20). Un départ qui attend plus de 1 min 30 coûte des points.
+
+### Urgences
+
+| Urgence | Effet |
+| --- | --- |
+| MAYDAY carburant | Carburant à 35 %, transpondeur 7700 |
+| PANNE moteur | 180 kt maximum, montée lente, 7700 |
+| MÉDICAL (PAN PAN) | Délai plus court pour le bonus |
+| VIP | Priorité à l'atterrissage |
+| NORDO | Transpondeur 7600 : sans radio un moment, il n'obéit à aucun ordre ; faites passer les autres autour |
+
+Posé avant la fin de son compte à rebours, un vol prioritaire rapporte +200 au lieu de +100.
 
 ### Atterrir
 
@@ -48,6 +74,8 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Donner un cap | Glisser depuis l'avion (vecteur façon Aurora) | `←` `→` (±5°, `Maj` pour ±15°) |
 | Direct sur une balise | Relâcher le glissement sur ALPHA, BRAVO ou CHARLIE | — |
 | Altitude (2000 à 10 000 ft) | Panneau | `↑` `↓` |
+| Autoriser un décollage | Panneau d'un départ au sol | `T` |
+| Zoomer / se déplacer | Pincer à deux doigts ou molette ; glisser le fond du radar ; bouton « Vue complète » | — |
 | Vitesse en nœuds | Panneau : curseur de 130 à 320 kt, ±10 kt, ou Lente 130 / Normale 170 / Rapide 250 | `+` `−` (±10 kt), `1` `2` `3` |
 | Autorisé ILS | Panneau | `C` |
 | Attente (Hold) | Panneau | `H` |
@@ -68,10 +96,13 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 | Secteur propre : 3 vols réussis d'affilée sans incident | ×1.5 sur tous les points suivants |
 | Demi-tour d'une arrivée au bord de l'écran | −20 |
 | Sortie par la mauvaise porte | −60 |
+| Décollage avec une arrivée à moins de 3 NM | −50 |
+| Départs à moins de 20 s d'écart | −20 |
+| Départ qui attend plus de 1 min 30 | −0,4 par seconde |
 | Conflit TCAS | −5 par seconde |
 | Avion dans une cellule orageuse (CB) | −2 par seconde |
 
-Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur.
+Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur, par niveau. Le bouton **Partager le bilan** crée une image de votre partie (score, réussite, statistiques) à envoyer à vos amis. Sur Android, le téléphone vibre lors d'une alerte TCAS ou d'un accident.
 
 ## Technique
 
