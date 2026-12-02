@@ -81,7 +81,8 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe (
 | Attente (Hold) | Panneau | `H` |
 | Journal de bord | Bouton « Journal » | `J` |
 | Pause / accélérer le temps | Boutons du haut | `Espace` / `F` |
-| Couper le son | Bouton « SON » | `M` |
+| Couper le son | Bouton haut-parleur | `M` |
+| Mode jour / nuit | Bouton soleil / lune (ou dans la pause) | `N` |
 | Fin de service | Bouton « Fin de service » (barre du haut, pause ou journal) | — |
 
 Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 280, descendez 3000 ft, autorisé ILS 31 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 280, descend 3000 ft, autorisé ILS 31, AFR123 »*), avec un bruit de squelch radio.
@@ -102,12 +103,13 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 | Conflit TCAS | −5 par seconde |
 | Avion dans une cellule orageuse (CB) | −2 par seconde |
 
-Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur, par niveau. Le bouton **Partager le bilan** crée une image de votre partie (score, réussite, statistiques) à envoyer à vos amis. Sur Android, le téléphone vibre lors d'une alerte TCAS ou d'un accident.
+Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur, par niveau. Le bouton **Revoir la partie** rejoue toute la partie en accéléré (×4, ×8, ×16), avec une frise des événements (atterrissages, alertes TCAS, erreurs) sur laquelle on peut se déplacer — idéal pour comprendre une collision. Le bouton **Partager le bilan** crée une image de votre partie (score, réussite, statistiques) à envoyer à vos amis. Sur Android, le téléphone vibre lors d'une alerte TCAS ou d'un accident.
 
 ## Technique
 
 - Un seul fichier `index.html` : HTML, CSS et JavaScript, dessin en Canvas 2D.
 - Tous les sons (squelch radio, bip d'arrivée sur fréquence, alarme TCAS…) sont synthétisés avec la Web Audio API, sans aucun fichier audio.
+- Mode nuit (par défaut) et mode jour clair, mémorisés.
 - Interface moderne : liste de trafic triée par urgence (bandeau de puces sur mobile) avec l'état de la piste, barre d'indicateurs, fiche de vol avec boussole de cap.
 - Radar inspiré du logiciel IVAO Aurora : fond ardoise, data blocks flottants (`EZY19B ARR` / `085↓080 248`), vecteur vitesse d'une minute, sélection en ambre, anneaux tous les 5 NM, axe ILS gradué tous les 2 NM, historique de 4 positions, barre supérieure avec horloge UTC, fréquence et QNH, panneau de commande à voyants LED, type réel et code transpondeur.
 - Aucune dépendance, à part deux polices Google Fonts (Inter et JetBrains Mono). Sans connexion, le jeu utilise les polices du système.
