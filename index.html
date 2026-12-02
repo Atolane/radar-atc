@@ -220,6 +220,30 @@ body.replay #panel,body.replay #hint,body.replay #coach{display:none!important}
 .bg.on b{color:#FDE68A}.bg.on small{color:var(--amb)}
 [data-mode=day] .bg.on b{color:#92400E}
 .rbadges{margin:0 0 14px;color:var(--amb);font-weight:600}
+.rxp{margin:0 0 10px;color:var(--mute)}.rxp b{color:var(--ink)}
+.rxp .promo{display:block;margin-bottom:4px;color:#FDE68A;font-weight:600}
+[data-mode=day] .rxp .promo{color:#92400E}
+.career{display:flex;align-items:center;gap:12px;width:100%;height:auto;padding:10px 12px;margin:0 0 12px;border-radius:12px;text-align:left}
+.gr{flex:none;display:grid;place-items:center;min-width:52px;height:38px;padding:0 8px;border-radius:9px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.5);color:var(--cy);font:700 15px var(--mono);letter-spacing:.04em}
+.gr.big2{min-width:72px;height:52px;font-size:20px}
+.cinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cinfo b,.cgrade b{font:600 14px var(--ui)}
+.cinfo small,.cgrade small{font:11.5px var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:block;height:5px;border-radius:3px;background:rgba(148,163,184,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38BDF8,#22C55E);border-radius:3px}
+.cbtn{flex:none;font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.cgrade{display:flex;align-items:center;gap:14px;margin:6px 0 10px}.cgrade>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.grl{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.grl span{font:600 11.5px var(--mono);padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
+.grl span.done{color:var(--mute);border-color:rgba(34,197,94,.4)}
+.grl span.cur{color:var(--cy);border-color:var(--cy);background:rgba(56,189,248,.12)}
+.kst{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.kst{grid-template-columns:repeat(2,1fr)}}
+.mapc.lock{opacity:.5}.mapc.lock .lk{font:normal 600 11.5px var(--ui);color:var(--amb)}
+.seg button.lock{opacity:.45}
+#svCode{width:100%;box-sizing:border-box;margin:8px 0;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:12px var(--mono);resize:vertical}
+[data-mode=day] #svCode{background:#fff}
+.svb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 /* ---------- radio ---------- */
 #radio{position:fixed;left:0;right:0;bottom:0;height:calc(36px + var(--sb));padding:0 calc(12px + var(--sr)) var(--sb) calc(12px + var(--sl));display:flex;align-items:center;gap:10px;background:linear-gradient(0deg,#0E1217,rgba(14,18,23,.94));border-top:1px solid var(--line);font:13px var(--mono);color:var(--ink);z-index:5;white-space:nowrap}
 #radio .f{flex:none;color:var(--cy);font-weight:500}
@@ -467,6 +491,7 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
  <div class="card">
   <h1>Radar <span>ATC</span></h1>
   <p class="sub" id="startSub"></p>
+  <button class="career" id="bCareer"><span class="gr" id="cGrade">AS1</span><span class="cinfo"><b id="cName"></b><i class="bar"><i id="cBar"></i></i><small id="cNext"></small></span><span class="cbtn" id="cBadgeN">Carrière</span></button>
   <div class="maps" role="radiogroup" aria-label="Aérodrome">
    <button class="mapc" data-ap="LFJY" role="radio"><b>Chambley</b><span>LFJY · piste 23 · RNP · 2100 m</span></button>
    <button class="mapc" data-ap="LFJL" role="radio"><b>Metz-Nancy-Lorraine</b><span>LFJL · piste 22 · ILS · 3050 m</span></button>
@@ -484,7 +509,7 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
    <div class="rule"><h3 style="color:#C4B5FD"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="rgba(167,139,250,.45)"/></svg>Orages</h3><p>Une cellule orageuse (CB) dérive lentement sur le radar. Chaque avion dedans subit des turbulences : −2 points par seconde. Contournez-la.</p></div>
    <div class="rule"><h3>Secteur propre ×1.5</h3><p>Trois vols posés ou sortis d'affilée sans alerte TCAS, demi-tour ni mauvaise sortie activent ×1.5 sur tous les points, tant que le secteur reste propre.</p></div>
   </div>
-  <div class="cta"><div class="lvlbox"><div class="seg lvl" role="radiogroup" aria-label="Niveau"><button data-lv="easy" role="radio">Découverte</button><button data-lv="normal" role="radio">Normal</button><button data-lv="expert" role="radio">Expert</button></div><p class="lvd" id="lvDesc"></p></div><button class="big" id="bStart">Prendre le service</button><button id="bTuto">Tutoriel guidé</button><button id="bBadges">Badges</button><button id="bInstall" hidden>Installer l'application</button><span class="inst" id="iosHint" hidden>Sur iPhone : Partager ▸ « Sur l'écran d'accueil »</span><span class="best" id="bestTxt"></span></div>
+  <div class="cta"><div class="lvlbox"><div class="seg lvl" role="radiogroup" aria-label="Niveau"><button data-lv="easy" role="radio">Découverte</button><button data-lv="normal" role="radio">Normal</button><button data-lv="expert" role="radio">Expert</button></div><p class="lvd" id="lvDesc"></p></div><button class="big" id="bStart">Prendre le service</button><button id="bTuto">Tutoriel guidé</button><button id="bInstall" hidden>Installer l'application</button><span class="inst" id="iosHint" hidden>Sur iPhone : Partager ▸ « Sur l'écran d'accueil »</span><span class="best" id="bestTxt"></span></div>
  </div>
 </section>
 
@@ -507,9 +532,16 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
 
 <section class="ov" id="oBadges" hidden>
  <div class="card" style="max-width:720px">
-  <h2>Badges</h2>
-  <p class="sub" id="bgCount"></p>
+  <h2>Carrière</h2>
+  <div class="cgrade"><span class="gr big2" id="kGrade">AS1</span><div><b id="kName"></b><i class="bar"><i id="kBar"></i></i><small id="kNext"></small></div></div>
+  <div class="grl" id="kGrades"></div>
+  <div class="res kst"><div><small>Parties</small><b id="kGames">0</b></div><div><small>Posés</small><b id="kLand">0</b></div><div><small>Sortis</small><b id="kExit">0</b></div><div><small>Temps de service</small><b id="kTime">0</b></div></div>
+  <h3 class="jt">Badges · <span id="bgCount"></span></h3>
   <div class="bgs" id="bgList"></div>
+  <h3 class="jt">Sauvegarde</h3>
+  <p class="lvd">Votre progression est enregistrée automatiquement sur cet appareil. Pour la garder en lieu sûr ou la passer sur un autre téléphone, copiez votre code de sauvegarde, puis collez-le ici sur l'autre appareil.</p>
+  <textarea id="svCode" rows="3" spellcheck="false" placeholder="Collez ici un code de sauvegarde pour le restaurer"></textarea>
+  <div class="svb"><button id="svCopy">Copier mon code</button><button id="svLoad">Restaurer ce code</button><span class="lvd" id="svMsg"></span></div>
   <div class="cta"><button class="big" id="bgClose">Fermer</button></div>
  </div>
 </section>
@@ -538,6 +570,7 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
   </div>
   <h3 class="jt">Journal de bord</h3>
   <div class="lt over"><table><thead><tr><th>Vol</th><th>Résultat</th><th class="n">Pts</th><th class="n">Carb.</th><th class="n">TCAS</th></tr></thead><tbody id="rBody"></tbody></table><p class="empty" id="rEmpty">Aucun vol traité pendant ce service.</p></div>
+  <p class="rxp" id="rXp" hidden></p>
   <p class="rbadges" id="rBadges" hidden></p>
   <div class="cta"><button class="big" id="bAgain">Nouvelle vacation</button><button id="bReplay">Revoir la partie</button><button id="bShare">Partager le bilan</button><button id="bMenu">Changer de niveau</button></div>
  </div>
@@ -565,6 +598,30 @@ const pad3=n=>String(Math.round(n)%1000).padStart(3,'0');
 const hdgTxt=h=>pad3(n360(Math.round(h))||360)+'°';
 const mmss=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ---------- Carrière façon IVAO ---------- */
+const GRADES=[
+ {c:'AS1',n:'ATC Applicant',xp:0},
+ {c:'AS2',n:'ATC Trainee',xp:800,u:'Metz-Nancy-Lorraine'},
+ {c:'AS3',n:'Advanced ATC Trainee',xp:2500,u:'Strasbourg-Entzheim'},
+ {c:'ADC',n:'Aerodrome Controller',xp:5000,u:'niveau Expert'},
+ {c:'APC',n:'Approach Controller',xp:9000},
+ {c:'ACC',n:'Centre Controller',xp:15000},
+ {c:'SEC',n:'Senior Controller',xp:24000},
+ {c:'SAI',n:'Senior ATC Instructor',xp:36000},
+ {c:'CAI',n:'Chief ATC Instructor',xp:50000}];
+const AP_GRADE={LFJY:0,LFJL:1,LFST:2},LV_GRADE={easy:0,normal:0,expert:3},XP_K={easy:.5,normal:1,expert:1.5};
+let career=null;
+try{career=JSON.parse(store.get('atc_career')||'null')}catch(e){career=null}
+if(!career||typeof career.xp!=='number'){
+ // première ouverture de la carrière : on reprend les meilleurs scores déjà réalisés
+ let xp=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^atc_best_/.test(k))xp+=Math.max(0,+localStorage.getItem(k)||0)}}catch(e){}
+ career={xp:Math.round(xp),games:0,landed:0,exited:0,time:0};store.set('atc_career',JSON.stringify(career));
+}
+const gradeIdx=xp=>{let i=0;GRADES.forEach((g,j)=>{if(xp>=g.xp)i=j});return i};
+const apOpen=k=>gradeIdx(career.xp)>=(AP_GRADE[k]||0);
+const lvOpen=k=>gradeIdx(career.xp)>=(LV_GRADE[k]||0);
+function saveCareer(){store.set('atc_career',JSON.stringify(career))}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
 /* ---------- Constantes ---------- */
 const COL={ph:'#22C55E',arr:'#22C55E',dep:'#E2E8F0',out:'#93C5FD',gold:'#F472B6',amber:'#F97316',red:'#EF4444',ink:'#E2E8F0',sel:'#FBBF24',cy:'#38BDF8',ring:'#2D3846',mute:'#7A8B9E',wx:'#C4B5FD'};
@@ -629,7 +686,7 @@ const LEVELS={
  easy:{n:'Découverte',d:"3 à 5 avions, carburant large, pas d'orage, urgences rares.",n0:3,nMax:5,ramp:90,gap:22,fuel:1.3,storm:0,emg:.12,dep:.2},
  normal:{n:'Normal',d:'4 à 7 avions, orages, urgences de temps en temps.',n0:4,nMax:7,ramp:75,gap:15,fuel:1,storm:1,emg:.22,dep:.25},
  expert:{n:'Expert',d:"5 à 9 avions, carburant serré, orages fréquents, plus d'urgences.",n0:5,nMax:9,ramp:60,gap:11,fuel:.85,storm:2,emg:.32,dep:.3}};
-let lvKey=store.get('atc_lv');if(!LEVELS[lvKey])lvKey='normal';let LV=LEVELS[lvKey];
+let lvKey=store.get('atc_lv');if(!LEVELS[lvKey]||!lvOpen(lvKey))lvKey='normal';let LV=LEVELS[lvKey];
 const bestKey=k=>'atc_best_'+apKey+'_'+k;
 const loadBest=k=>+(store.get(bestKey(k))||0);
 const rec={frames:[],events:[]};let rp=null;
@@ -1134,6 +1191,15 @@ function gameOver(reason,list){
  const rec=!game.tuto&&game.score>game.best&&game.score>0;
  if(rec){game.best=game.score;store.set(game.daily?dailyKey():bestKey(lvKey),String(game.best))}
  game.lastRec=rec;
+ const xpBox=$('rXp');xpBox.hidden=true;
+ if(!game.tuto){
+  const g0=gradeIdx(career.xp),gain=Math.max(0,Math.round(game.score*(game.daily?1:XP_K[lvKey]||1)));
+  career.xp+=gain;career.games++;career.landed+=game.landed;career.exited+=game.exited;career.time+=Math.round(game.time);saveCareer();
+  const g1=gradeIdx(career.xp),nx=GRADES[g1+1];
+  let html=`<b>+${gain} XP</b> · grade <b>${GRADES[g1].c}</b> · ${career.xp.toLocaleString('fr-FR')} XP`+(nx?` sur ${nx.xp.toLocaleString('fr-FR')} pour ${nx.c}`:'');
+  if(g1>g0){const un=GRADES.slice(g0+1,g1+1).filter(g=>g.u).map(g=>g.u);html=`<span class="promo">Promotion : ${GRADES[g1].c} · ${GRADES[g1].n}${un.length?' · débloqué : '+un.join(', '):''}</span>`+html;SFX.streak()}
+  xpBox.innerHTML=html;xpBox.hidden=false;
+ }
  $('bAgain').textContent=game.daily?'Retenter le défi':'Nouvelle vacation';
  $('oTitle').textContent=game.daily?`Défi du jour · ${AP.code}`:(reason==='end'?'Bilan du service':'Fin de service')+' · '+AP.code+' · '+LV.n;
  const air=planes.length;
@@ -1472,7 +1538,7 @@ const DIRW=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ou
 const dirW=h=>DIRW[Math.round(n360(h)/45)%8];
 const versW=h=>{const w=dirW(h);return/^[eo]/.test(w)?"vers l'"+w:'vers le '+w};
 const aW=h=>{const w=dirW(h);return/^[eo]/.test(w)?"à l'"+w:'au '+w};
-let apKey=store.get('atc_ap');if(!AIRPORTS[apKey])apKey='LFJY';let apUser=apKey;
+let apKey=store.get('atc_ap');if(!AIRPORTS[apKey]||!apOpen(apKey))apKey='LFJY';let apUser=apKey;
 function setAirport(k,temp){
  if(!AIRPORTS[k])k='LFJY';apKey=k;AP=AIRPORTS[k];if(!temp){store.set('atc_ap',k);apUser=k}
  RWY=AP.rwy;APP=n360(RWY+180);UAPP=dirV(APP);NAPP=[UAPP[1],-UAPP[0]];
@@ -1732,9 +1798,9 @@ function setLevelUI(){
  document.querySelectorAll('[data-lv]').forEach(b=>{const on=b.dataset.lv===lvKey;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on))});
  $('lvDesc').textContent=LV.d;const best=loadBest(lvKey);$('bestTxt').textContent=best?`Meilleur score ${AP.code} en ${LV.n} : ${best}`:'';
 }
-document.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{setAirport(b.dataset.ap);setLevelUI()}));
-document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{lvKey=b.dataset.lv;LV=LEVELS[lvKey];store.set('atc_lv',lvKey);setLevelUI()}));
-function showStart(){setLevelUI();setDailyUI();renderBadges();show('oStart',true)}
+document.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.ap;if(!apOpen(k)){const g=GRADES[AP_GRADE[k]];$('bestTxt').textContent=`${AIRPORTS[k].name} se débloque au grade ${g.c} (${g.xp.toLocaleString('fr-FR')} XP).`;return}setAirport(k);setLevelUI()}));
+document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{if(!lvOpen(b.dataset.lv)){const g=GRADES[LV_GRADE[b.dataset.lv]];$('bestTxt').textContent=`Le niveau ${LEVELS[b.dataset.lv].n} se débloque au grade ${g.c} (${g.xp.toLocaleString('fr-FR')} XP).`;return}lvKey=b.dataset.lv;LV=LEVELS[lvKey];store.set('atc_lv',lvKey);setLevelUI()}));
+function showStart(){setLevelUI();setDailyUI();renderCareer();show('oStart',true)}
 function startGame(tuto,daily){
  tuto=tuto===true;daily=daily===true&&!tuto;
  if(daily){setAirport(dailyAp(),true);RNG=mulberry(seedOf('radar-atc/'+today().key))}
@@ -1799,12 +1865,48 @@ function setDailyUI(){
  $('dDesc').textContent=`${a.name} (${a.code}) · Normal · ${DAILY_T/60} min · même trafic pour tous aujourd'hui`+(best?` · votre meilleur : ${best}`:'');
 }
 $('bDaily').addEventListener('click',()=>{ensureAudio();startGame(false,true)});
+function gradeInfo(){
+ const i=gradeIdx(career.xp),g=GRADES[i],nx=GRADES[i+1];
+ const pct=nx?Math.min(100,(career.xp-g.xp)/(nx.xp-g.xp)*100):100;
+ const next=nx?`${career.xp.toLocaleString('fr-FR')} XP · ${nx.c} à ${nx.xp.toLocaleString('fr-FR')}${nx.u?' (débloque '+nx.u+')':''}`:`${career.xp.toLocaleString('fr-FR')} XP · grade maximal`;
+ return{i,g,pct,next};
+}
+function renderCareer(){
+ const{g,pct,next}=gradeInfo(),n=BADGES.filter(b=>badges[b.id]).length;
+ $('cGrade').textContent=g.c;$('cName').textContent=g.n;$('cBar').style.width=pct+'%';$('cNext').textContent=next;$('cBadgeN').textContent=`Badges ${n}/${BADGES.length}`;
+ document.querySelectorAll('[data-ap]').forEach(b=>{const k=b.dataset.ap,lk=!apOpen(k);b.classList.toggle('lock',lk);let t=b.querySelector('.lk');if(lk&&!t){t=document.createElement('em');t.className='lk';b.appendChild(t)}if(t){t.hidden=!lk;t.textContent=`Grade ${GRADES[AP_GRADE[k]].c} requis`}});
+ document.querySelectorAll('[data-lv]').forEach(b=>{const lk=!lvOpen(b.dataset.lv);b.classList.toggle('lock',lk);b.title=lk?`Grade ${GRADES[LV_GRADE[b.dataset.lv]].c} requis`:''});
+}
 function renderBadges(){
- const n=BADGES.filter(b=>badges[b.id]).length;$('bBadges').textContent=`Badges ${n}/${BADGES.length}`;
+ renderCareer();
+ const n=BADGES.filter(b=>badges[b.id]).length;
+ const{i,g,pct,next}=gradeInfo();
+ $('kGrade').textContent=g.c;$('kName').textContent=g.n;$('kBar').style.width=pct+'%';$('kNext').textContent=next;
+ $('kGrades').innerHTML=GRADES.map((x,j)=>`<span class="${j<i?'done':j===i?'cur':''}" title="${esc(x.n)} · ${x.xp} XP">${x.c}</span>`).join('');
+ $('kGames').textContent=career.games;$('kLand').textContent=career.landed;$('kExit').textContent=career.exited;
+ const h=Math.floor(career.time/3600),m=Math.floor(career.time%3600/60);$('kTime').textContent=h?`${h} h ${pad2(m)}`:`${m} min`;
+ $('svCode').value='';$('svMsg').textContent='';
  $('bgList').innerHTML=BADGES.map(b=>{const on=badges[b.id];return`<div class="bg${on?' on':''}"><b>${esc(b.n)}</b><span>${esc(b.d)}</span><small>${on?'Débloqué le '+new Date(on).toLocaleDateString('fr-FR'):'À débloquer'}</small></div>`}).join('');
  $('bgCount').textContent=`${n} sur ${BADGES.length} débloqués`;
 }
-$('bBadges').addEventListener('click',()=>{renderBadges();show('oBadges',true)});
+$('bCareer').addEventListener('click',()=>{renderBadges();show('oBadges',true)});
+function saveCode(){
+ const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^atc_/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}
+ return'ATC1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+}
+$('svCopy').addEventListener('click',async()=>{
+ const c=saveCode();$('svCode').value=c;$('svCode').select();
+ let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
+ $('svMsg').textContent=ok?'Code copié. Gardez-le dans vos notes ou envoyez-le-vous.':'Sélectionnez le code ci-dessus et copiez-le.';
+});
+$('svLoad').addEventListener('click',()=>{
+ const raw=$('svCode').value.trim();let o=null;
+ try{if(!/^ATC1-/.test(raw))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));if(!o||typeof o!=='object'||!o.atc_career)throw 0}catch(e){$('svMsg').textContent='Code invalide : vérifiez qu\'il est complet (il commence par ATC1-).';return}
+ const cur=career.xp,nw=(JSON.parse(o.atc_career)||{}).xp||0;
+ if($('svLoad').dataset.arm!=='1'&&nw<cur){$('svLoad').dataset.arm='1';$('svMsg').textContent=`Ce code a moins d'XP que votre carrière actuelle (${nw} contre ${cur}). Appuyez encore pour confirmer.`;return}
+ for(const k in o)if(/^atc_/.test(k))store.set(k,String(o[k]));
+ $('svMsg').textContent='Sauvegarde restaurée, rechargement…';setTimeout(()=>location.reload(),600);
+});
 $('bgClose').addEventListener('click',()=>show('oBadges',false));
 
 /* ---------- Revue de partie ---------- */

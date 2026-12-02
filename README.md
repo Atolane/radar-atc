@@ -115,13 +115,33 @@ Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran
 
 Le **Journal de bord** liste en direct chaque vol traité : résultat, points, carburant restant et alertes TCAS. Le bouton **Fin de service** (barre du haut, pause ou journal) arrête la partie quand vous voulez et affiche le bilan complet avec le taux de réussite. Le meilleur score reste enregistré dans votre navigateur, par niveau. Le bouton **Revoir la partie** rejoue toute la partie en accéléré (×4, ×8, ×16), avec une frise des événements (atterrissages, alertes TCAS, erreurs) sur laquelle on peut se déplacer — idéal pour comprendre une collision. Le bouton **Partager le bilan** crée une image de votre partie (score, réussite, statistiques) à envoyer à vos amis. Sur Android, le téléphone vibre lors d'une alerte TCAS ou d'un accident.
 
+## Carrière façon IVAO
+
+Chaque partie rapporte de l'**XP** : votre score ×0,5 en Découverte, ×1 en Normal et au défi du jour, ×1,5 en Expert (le tutoriel ne compte pas). L'XP vous fait monter en grade, comme les qualifications de contrôleur IVAO :
+
+| Grade | Titre | XP | Débloque |
+| --- | --- | --- | --- |
+| AS1 | ATC Applicant | 0 | Chambley, niveaux Découverte et Normal |
+| AS2 | ATC Trainee | 800 | Metz-Nancy-Lorraine |
+| AS3 | Advanced ATC Trainee | 2 500 | Strasbourg-Entzheim |
+| ADC | Aerodrome Controller | 5 000 | Niveau Expert |
+| APC | Approach Controller | 9 000 | — |
+| ACC | Centre Controller | 15 000 | — |
+| SEC | Senior Controller | 24 000 | — |
+| SAI | Senior ATC Instructor | 36 000 | — |
+| CAI | Chief ATC Instructor | 50 000 | — |
+
+Le défi du jour reste ouvert à tous, même sur un aérodrome pas encore débloqué. Le bouton **Carrière** de l'écran d'accueil montre votre grade, vos statistiques cumulées et vos badges.
+
+**Sauvegarde** : tout est enregistré automatiquement sur l'appareil (stockage du navigateur ou de l'application). Pour changer de téléphone ou se protéger d'un nettoyage des données, l'écran Carrière donne un **code de sauvegarde** à copier, puis à coller sur l'autre appareil avec « Restaurer ce code ».
+
 ## Défi du jour
 
 Chaque jour, le bouton **Défi du jour** de l'écran d'accueil lance une partie identique pour tous les joueurs : même aérodrome (il change chaque jour), niveau Normal, même trafic (indicatifs, types, urgences), et **8 minutes** chrono. Le temps restant s'affiche en haut ; à zéro, le bilan tombe. Votre meilleur score du jour est gardé, et le partage indique qu'il s'agit du défi : idéal pour comparer avec vos amis.
 
 ## Badges
 
-Dix badges à débloquer, visibles avec le bouton **Badges** de l'écran d'accueil. Un message s'affiche quand vous en gagnez un, et le bilan liste ceux de la partie.
+Dix badges à débloquer, visibles dans l'écran **Carrière**. Un message s'affiche quand vous en gagnez un, et le bilan liste ceux de la partie.
 
 | Badge | Comment l'obtenir |
 | --- | --- |
