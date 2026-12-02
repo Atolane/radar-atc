@@ -889,7 +889,8 @@ function setAlt(p,a){if(p&&p.state==='fly')p.tAlt=clamp(Math.round(a/1000)*1000,
 function setKt(p,k){if(p&&p.state==='fly'){const r=spdRange(p);p.tKt=clamp(r10(k),r.min,r.max)}}
 function setSpeed(p,i){if(p&&p.state==='fly')setKt(p,spdPreset(p,i))}
 function sayKt(p){const c=Math.round(p.v*KT);radio(p,'spd',(p.tKt<c-5?'réduisez ':p.tKt>c+5?'augmentez ':'maintenez ')+p.tKt+' kt')}
-function setDirect(p,n){if(!p||p.state!=='fly')return;p.direct=n;p.auto=false;p.hold=false;p.turnDir=0;radio(p,'nav','direct '+n)}
+const fixName=n=>n==='IF'?AP.ifName:n;
+function setDirect(p,n){if(!p||p.state!=='fly')return;p.direct=n;p.auto=false;p.hold=false;p.turnDir=0;radio(p,'nav','direct '+fixName(n))}
 function setRoute(p){if(!p||p.state!=='fly'||p.mission==='ARR')return;p.auto=true;p.direct=null;p.hold=false;p.turnDir=0;radio(p,'nav',(p.kind==='DEP'?'reprenez votre route vers ':'route directe ')+GATES[p.mission].name)}
 function toggleHold(p){
  if(!p||p.state!=='fly')return;
@@ -988,7 +989,7 @@ function update(dt){
    if(dd<1||(dd<4&&Math.abs(adiff(b,p.hdg))>100)){
     const n=p.direct;p.direct=null;p.turnDir=0;
     if(n==='IF'){p.tHdg=RWY;radio(p,'nav',`verticale ${AP.ifName}, cap ${pad3(RWY)}`)}
-    toast(`${p.cs} verticale ${n}`,'ok');
+    toast(`${p.cs} verticale ${fixName(n)}`,'ok');
    }else{p.tHdg=b;p.turnDir=0}
   }else if(p.auto&&(p.kind!=='DEP'||p.alt>1200)){const[gx,gy]=gatePos(p.mission);p.tHdg=brg(p.x,p.y,gx,gy);p.turnDir=0}
   // virage
@@ -1280,7 +1281,7 @@ function drawPlane(p,now,sweep,fs){
  const l2=pad3(alt)+arrow+' '+Math.round(p.v*KT);
  const pct=Math.round(p.fuel/p.cap*100);
  const st=p.state==='ils'?AP.app.replace(' ',''):p.mission==='ARR'?(p.cleared?'CLR':''):'→'+GATES[p.mission].name;
- const l3=[st,p.inCb?'TURB':p.hold?'HOLD':p.direct?'→'+p.direct.slice(0,3):'','F'+pct+'%'].filter(Boolean).join(' ');
+ const l3=[st,p.inCb?'TURB':p.hold?'HOLD':p.direct?'→'+fixName(p.direct).replace(' ','').slice(0,5):'','F'+pct+'%'].filter(Boolean).join(' ');
  const f1=`700 ${fs+1}px ${MONO}`,fb=`500 ${fs-1}px ${MONO}`,f2=`400 ${fs}px ${MONO}`,f3=`400 ${fs-1}px ${MONO}`,lh=fs+4;
  ctx.font=f1;const w1=ctx.measureText(p.cs).width;ctx.font=fb;const wb=ctx.measureText(badge).width;
  ctx.font=f2;const w2=ctx.measureText(l2).width;ctx.font=f3;const w3=ctx.measureText(l3).width;
@@ -1364,7 +1365,7 @@ function updatePanel(){
   setC(el.c1,'ok',!!c.alt);setC(el.c2,'ok',!!c.clr);setC(el.c3,'ok',!!c.hdg);setC(el.c4,'ok',!!c.axe);
   setT(el.bIls,ils?AP.app+' établi':'Autorisé '+AP.app);setC(el.bIls,'on',p.cleared&&!ils);setC(el.bIls,'est',ils);
   setT(el.pStat,ils?`Établi ${AP.app} · alignement et descente automatiques`:p.cleared?`Autorisé : rejoignez l'axe à 2000–3000 ft, < 45° du ${pad3(RWY)}°.`:`Donnez « Autorisé ${AP.app} » puis amenez-le vers l'axe.`);
-  setT(el.bDirect,'Direct IF');setC(el.bDirect,'on',p.direct==='IF');
+  setT(el.bDirect,'Direct '+AP.ifName);setC(el.bDirect,'on',p.direct==='IF');
  }else{
   const gn=GATES[p.mission].name;
   setT(el.pStat,p.hold?'En attente sur place.':p.auto?`Route automatique vers ${gn}.`:p.direct?`Direct ${p.direct}, puis porte ${gn}.`:`Guidage radar · sortie porte ${gn}.`);
@@ -1448,7 +1449,7 @@ function statusOf(p){
  if(p.alert===2)return['TCAS','r'];if(p.state==='ground')return['Au sol '+mmss(p.wait),p.wait>90?'r':'a'];if(deaf(p))return['Sans radio '+mmss(p.nordo-game.time),'r'];if(p.state==='ils')return[AP.app,'g'];
  if(p.prio&&game.time<=p.prio.dl)return[p.prio.type+' '+Math.ceil(p.prio.dl-game.time)+'s','p'];
  if(p.hold)return['Attente','a'];if(p.inCb)return['Turbulences','a'];if(p.cleared)return['Autorisé '+AP.kind,'c'];
- if(p.direct)return['Direct '+p.direct,'c'];if(p.auto)return['Route auto','c'];return['',''];
+ if(p.direct)return['Direct '+fixName(p.direct),'c'];if(p.auto)return['Route auto','c'];return['',''];
 }
 const misOf=p=>p.mission==='ARR'?'ARR':(p.kind==='DEP'?'DEP':'OUT')+' → '+GATES[p.mission].name;
 const fuelCls=p=>p.fuel<22?'crit':p.fuel<50?'low':'';
