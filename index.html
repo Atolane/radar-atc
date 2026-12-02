@@ -172,6 +172,7 @@ body.dragging #panel,body.dragging #hint{opacity:0;pointer-events:none}
  #panel{left:6px;right:6px;top:auto;bottom:40px;width:auto;max-height:56%}
  .pb{padding:6px 8px 8px}.ctl{margin-top:5px}.chk{margin-top:6px}#pStat{display:none}.acts{margin-top:6px}
  .ph b{font-size:17px}
+ .seg button{height:28px;min-height:28px}
  #radio{font-size:12px;height:40px;padding:0 8px;gap:6px;white-space:normal;line-height:1.25}
  #radio .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  #hint{bottom:50px}
@@ -257,7 +258,12 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   </div>
  </div>
  <div class="ctl">
-  <div class="ch"><span>Vitesse</span><div><b id="pSpd">250 kt</b></div></div>
+  <div class="ch"><span>Vitesse</span><div><b id="pSpd">250 kt</b><small id="pSpdCur"></small></div></div>
+  <div class="cr">
+   <button data-k="-10" aria-label="Moins 10 nœuds">−10</button>
+   <input type="range" id="sSpd" min="130" max="320" step="10" value="250" aria-label="Vitesse en nœuds">
+   <button data-k="10" aria-label="Plus 10 nœuds">+10</button>
+  </div>
   <div class="seg"><button data-s="0">Lente</button><button data-s="1">Normale</button><button data-s="2">Rapide</button></div>
  </div>
  <div class="chk" id="pChk"><span id="c2">AUTORISÉ</span><span id="c1">≤3000 ft</span><span id="c3">CAP ±45°</span><span id="c4">AXE</span></div>
@@ -285,7 +291,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
    <div class="rule"><h3><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1 13 7 7 13 1 7Z" fill="none" stroke="#22C55E" stroke-width="1.6"/></svg>Arrivées « ARR »</h3><p>Amenez l'avion vers l'axe ILS (pointillés cyan) à <b>2000 ou 3000 ft</b>, à moins de <b>45°</b> du cap 310°, et donnez « <b>Autorisé ILS</b> » : il s'aligne, ralentit et se pose seul. Elles ne quittent pas l'espace : gare au carburant.</p></div>
    <div class="rule"><h3><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2.5" y="2.5" width="9" height="9" fill="none" stroke="#E2E8F0" stroke-width="1.6"/></svg>Départs « DEP »</h3><p>Ils décollent de la piste 31 et suivent seuls leur route vers leur porte. N'intervenez qu'en cas de conflit, puis « Reprendre route ».</p></div>
    <div class="rule"><h3><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" fill="none" stroke="#93C5FD" stroke-width="1.6"/></svg>Transits « OUT »</h3><p>Faites-les sortir par la porte indiquée sur le bord de l'écran. Le bouton « Route » les y envoie directement. Mauvaise sortie : pénalité.</p></div>
-   <div class="rule"><h3>Commandes</h3><p>Touchez un avion : cap, altitude, vitesse, <b>Attente (Hold)</b> pour le faire tourner sur place. Glissez depuis l'avion pour un cap, ou relâchez sur ALPHA, BRAVO, CHARLIE pour un direct. <kbd>←</kbd><kbd>→</kbd> cap, <kbd>↑</kbd><kbd>↓</kbd> altitude, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> vitesse, <kbd>C</kbd> ILS, <kbd>H</kbd> attente, <kbd>J</kbd> journal, <kbd>Tab</kbd> suivant, <kbd>Espace</kbd> pause.</p></div>
+   <div class="rule"><h3>Commandes</h3><p>Touchez un avion : cap, altitude, vitesse, <b>Attente (Hold)</b> pour le faire tourner sur place. Glissez depuis l'avion pour un cap, ou relâchez sur ALPHA, BRAVO, CHARLIE pour un direct. <kbd>←</kbd><kbd>→</kbd> cap, <kbd>↑</kbd><kbd>↓</kbd> altitude, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> vitesse, <kbd>+</kbd><kbd>−</kbd> ±10 kt, <kbd>C</kbd> ILS, <kbd>H</kbd> attente, <kbd>J</kbd> journal, <kbd>Tab</kbd> suivant, <kbd>Espace</kbd> pause.</p></div>
    <div class="rule"><h3 style="color:#FCA5A5">Séparation</h3><p>3 NM ou 1000 ft minimum. En dessous : alerte TCAS rouge et points perdus. Collision ou panne sèche : fin de partie. Sous 1500 ft près de la piste, c'est la tour qui gère.</p></div>
    <div class="rule"><h3>Score</h3><p>Atterrissage +100 (+ bonus carburant), départ ou transit transféré à la bonne porte +80, demi-tour d'une arrivée −20, mauvaise sortie −60, conflit −5 par seconde.</p></div>
    <div class="rule"><h3 style="color:#F472B6"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#F472B6" stroke-width="1.6"/></svg>Vols prioritaires</h3><p>Badge MAYDAY (carburant déjà à 35 %) ou VIP. Posé avant la fin de son compte à rebours, il rapporte +200 au lieu de +100 : faites-le passer devant.</p></div>
@@ -361,7 +367,10 @@ const UAPP=dirV(APP),NAPP=[UAPP[1],-UAPP[0]];
 const THR=[UAPP[0]*RWY_LEN/2,UAPP[1]*RWY_LEN/2],REND=[-THR[0],-THR[1]];
 const IF_D=11,IFP=[THR[0]+UAPP[0]*IF_D,THR[1]+UAPP[1]*IF_D];
 const SEP_H=3,TA_H=5,SEP_V=1000,COL_H=.6,COL_V=400,GATE_HALF=7,ALT_MIN=2000,ALT_MAX=10000,KT=400;
-const SPD=[{n:'Lente',m:.7,burn:.85},{n:'Normale',m:1,burn:1},{n:'Rapide',m:1.3,burn:1.3}];
+const r10=v=>Math.round(v/10)*10;
+const spdRange=p=>{const k=TYPES[p.type].v*KT;return{min:r10(k*.7),norm:r10(k),max:r10(k*1.3)}};
+const spdPreset=(p,i)=>{const r=spdRange(p);return[r.min,r.norm,r.max][i]};
+const burnOf=p=>{const m=p.tKt/(TYPES[p.type].v*KT);return m<1?1-(1-m)*.5:m};
 const TYPES={
  L:{name:'Liner',codes:['A320','B738','A321','A20N','B38M'],v:.62,turn:11,climb:320,cap:340},
  R:{name:'Regional',codes:['AT76','CRJ9','E190','DH8D'],v:.48,turn:15,climb:360,cap:300},
@@ -530,7 +539,7 @@ function squawk(){
 }
 function makePlane(o){
  const T=TYPES[o.type];
- return Object.assign({id:++uid,code:pick1(FLEET[o.cs.slice(0,3)]||T.codes),sq:squawk(),turnDir:0,spd:1,v:T.v,cap:T.cap*FUEL_X,trail:[],trailT:0,state:'fly',alert:0,warned:0,auto:false,direct:null,hold:false,cleared:false,rad:{},radT:-99,tcas:0,prio:null,inCb:false},o);
+ return Object.assign({id:++uid,code:pick1(FLEET[o.cs.slice(0,3)]||T.codes),sq:squawk(),turnDir:0,tKt:r10(T.v*KT),v:T.v,cap:T.cap*FUEL_X,trail:[],trailT:0,state:'fly',alert:0,warned:0,auto:false,direct:null,hold:false,cleared:false,rad:{},radT:-99,tcas:0,prio:null,inCb:false},o);
 }
 function spawnDep(){
  const px=REND[0]+dirV(RWY)[0]*.2,py=REND[1]+dirV(RWY)[1]*.2;
@@ -586,7 +595,7 @@ function radio(p,key,txt){
 const RB=[[/^tournez à gauche cap /,'gauche cap '],[/^tournez à droite cap /,'droite cap '],[/^maintenez cap /,'maintient cap '],
  [/^montez /,'monte '],[/^descendez /,'descend '],[/^maintenez /,'maintient '],[/^annulez l'autorisation ILS$/,'annule ILS'],
  [/^attente sur place, virages à droite$/,'en attente sur place, virages à droite'],[/^quittez l'attente, cap /,'quitte l\'attente, cap '],
- [/^réduisez vitesse lente$/,'réduit vitesse'],[/^augmentez vitesse$/,'augmente vitesse'],[/^remettez les gaz, cap /,'remise des gaz, cap '],
+ [/^réduisez /,'réduit '],[/^augmentez /,'augmente '],[/^remettez les gaz, cap /,'remise des gaz, cap '],
  [/^reprenez votre route vers /,'reprend la route '],[/^route directe /,'direct '],[/^verticale IF, cap /,'cap ']];
 function readback(p){
  let t=Object.values(p.rad).map(x=>{for(const[r,v]of RB)if(r.test(x))return x.replace(r,v);return x}).join(', ');
@@ -606,20 +615,22 @@ function setHeading(p,h,dir){
  p.turnDir=dir&&Math.abs(d)>150&&Math.sign(d)!==dir?dir:0;
 }
 function setAlt(p,a){if(p&&p.state==='fly')p.tAlt=clamp(Math.round(a/1000)*1000,ALT_MIN,ALT_MAX)}
-function setSpeed(p,i){if(p&&p.state==='fly')p.spd=clamp(i,0,2)}
+function setKt(p,k){if(p&&p.state==='fly'){const r=spdRange(p);p.tKt=clamp(r10(k),r.min,r.max)}}
+function setSpeed(p,i){if(p&&p.state==='fly')setKt(p,spdPreset(p,i))}
+function sayKt(p){const c=Math.round(p.v*KT);radio(p,'spd',(p.tKt<c-5?'réduisez ':p.tKt>c+5?'augmentez ':'maintenez ')+p.tKt+' kt')}
 function setDirect(p,n){if(!p||p.state!=='fly')return;p.direct=n;p.auto=false;p.hold=false;p.turnDir=0;radio(p,'nav','direct '+n)}
 function setRoute(p){if(!p||p.state!=='fly'||p.mission==='ARR')return;p.auto=true;p.direct=null;p.hold=false;p.turnDir=0;radio(p,'nav',(p.kind==='DEP'?'reprenez votre route vers ':'route directe ')+GATES[p.mission].name)}
 function toggleHold(p){
  if(!p||p.state!=='fly')return;
  if(p.hold){p.hold=false;p.tHdg=Math.round(p.hdg/5)*5%360;p.turnDir=0;radio(p,'nav','quittez l\'attente, cap '+pad3(p.tHdg||360))}
- else{p.hold=true;p.auto=false;p.direct=null;p.spd=0;radio(p,'nav','attente sur place, virages à droite')}
+ else{p.hold=true;p.auto=false;p.direct=null;p.tKt=spdRange(p).min;radio(p,'nav','attente sur place, virages à droite')}
 }
 function toggleIls(p){
  if(!p||p.state!=='fly'||p.mission!=='ARR')return;
  p.cleared=!p.cleared;radio(p,'ils',p.cleared?'autorisé ILS 31':'annulez l\'autorisation ILS');
 }
 function goAround(p,auto){
- p.state='fly';p.cleared=false;p.hold=false;p.direct=null;p.tAlt=3000;p.tHdg=RWY;p.turnDir=0;p.spd=1;
+ p.state='fly';p.cleared=false;p.hold=false;p.direct=null;p.tAlt=3000;p.tHdg=RWY;p.turnDir=0;p.tKt=spdRange(p).norm;
  p.rad={};radio(p,'nav','remettez les gaz, cap 310');radio(p,'alt','montez 3000 ft');
  toast(`${p.cs} : remise des gaz${auto?' (instable)':''}`,'warn');SFX.warn();
 }
@@ -709,13 +720,13 @@ function update(dt){
   // altitude
   const st=T.climb*dt;p.alt+=clamp(p.tAlt-p.alt,-st,st);
   // vitesse
-  const tv=p.state==='ils'?T.v*.6:T.v*SPD[p.spd].m;p.v+=clamp(tv-p.v,-.05*dt,.05*dt);
+  const tv=p.state==='ils'?T.v*.6:p.tKt/KT;p.v+=clamp(tv-p.v,-.05*dt,.05*dt);
   // déplacement
   const u=dirV(p.hdg);p.x+=u[0]*p.v*dt;p.y+=u[1]*p.v*dt;
   // traînée
   p.trailT+=dt;if(p.trailT>=1.5){p.trailT=0;p.trail.push([p.x,p.y]);if(p.trail.length>4)p.trail.shift()}
   // carburant
-  p.fuel-=dt*(p.state==='ils'?.8:SPD[p.spd].burn);
+  p.fuel-=dt*(p.state==='ils'?.8:burnOf(p));
   if(p.fuel<50&&p.warned<1){p.warned=1;toast(`${p.cs} : carburant bas`,'warn');SFX.warn()}
   if(p.fuel<22&&p.warned<2){p.warned=2;toast(`MAYDAY ${p.cs} : carburant critique`,'bad');SFX.warn()}
   if(p.fuel<=0){p.fuel=0;gameOver('fuel',[p]);return}
@@ -996,8 +1007,8 @@ function drawPlane(p,now,sweep,fs){
 }
 
 /* ---------- Interface ---------- */
-const el={};['hScore','hTraf','hTime','pCs','pType','pMis','pFuel','pFuelBar','pFuelTxt','pHdg','pHdgCur','sHdg','pAlt','pAltCur','sAlt','pSpd','pChk','c1','c2','c3','c4','pStat','bDirect','bGa','bIls','bHold','panel','tcas','hint','radio','rTxt','rWho','pSq','pHead','hUtc','pPrio','hLand','hExit','hMiss','hMult','bLog','log','logBody','logEmpty','logSum'].forEach(k=>el[k]=$(k));
-const segBtns=[...document.querySelectorAll('[data-s]')],hBtns=[...document.querySelectorAll('[data-h]')],aBtns=[...document.querySelectorAll('[data-a]')];
+const el={};['hScore','hTraf','hTime','pCs','pType','pMis','pFuel','pFuelBar','pFuelTxt','pHdg','pHdgCur','sHdg','pAlt','pAltCur','sAlt','pSpd','pSpdCur','sSpd','pChk','c1','c2','c3','c4','pStat','bDirect','bGa','bIls','bHold','panel','tcas','hint','radio','rTxt','rWho','pSq','pHead','hUtc','pPrio','hLand','hExit','hMiss','hMult','bLog','log','logBody','logEmpty','logSum'].forEach(k=>el[k]=$(k));
+const segBtns=[...document.querySelectorAll('[data-s]')],hBtns=[...document.querySelectorAll('[data-h]')],aBtns=[...document.querySelectorAll('[data-a]')],kBtns=[...document.querySelectorAll('[data-k]')];
 const setT=(e,v)=>{if(e._v!==v){e._v=v;e.textContent=v}};
 const setC=(e,c,on)=>{const k='_c'+c;if(e[k]!==on){e[k]=on;e.classList.toggle(c,on)}};
 const setH=(e,on)=>{if(e._h!==on){e._h=on;e.hidden=on}};
@@ -1036,10 +1047,12 @@ function updatePanel(){
  const hv=String(n360(Math.round(p.tHdg/5)*5)%360);if(el.sHdg._v!==hv){el.sHdg._v=hv;el.sHdg.value=hv}
  setT(el.pAlt,p.tAlt.toLocaleString('fr-FR')+' ft');setT(el.pAltCur,'act. '+(Math.round(p.alt/10)*10).toLocaleString('fr-FR'));
  const av=String(Math.round(clamp(p.tAlt,ALT_MIN,ALT_MAX)/1000)*1000);if(el.sAlt._v!==av){el.sAlt._v=av;el.sAlt.value=av}
- setT(el.pSpd,Math.round(p.v*KT)+' kt');
- segBtns.forEach((b,i)=>setC(b,'on',p.spd===i&&!ils));
+ const cur=Math.round(p.v*KT);setT(el.pSpd,(ils?cur:p.tKt)+' kt');setT(el.pSpdCur,'act. '+cur);
+ const sr=spdRange(p),sk=sr.min+'-'+sr.max;if(el.sSpd._r!==sk){el.sSpd._r=sk;el.sSpd.min=sr.min;el.sSpd.max=sr.max;el.sSpd._v=null}
+ const kv=String(clamp(p.tKt,sr.min,sr.max));if(el.sSpd._v!==kv){el.sSpd._v=kv;el.sSpd.value=kv}
+ segBtns.forEach((b,i)=>setC(b,'on',p.tKt===spdPreset(p,i)&&!ils));
  const dis=ils;
- for(const b of[...segBtns,...hBtns,...aBtns,el.sHdg,el.sAlt])if(b._d!==dis){b._d=dis;b.disabled=dis}
+ for(const b of[...segBtns,...hBtns,...aBtns,...kBtns,el.sHdg,el.sAlt,el.sSpd])if(b._d!==dis){b._d=dis;b.disabled=dis}
  setH(el.pChk,!arr);setH(el.bGa,!ils);setH(el.bIls,!arr);setH(el.bDirect,ils);setH(el.bHold,ils);
  setC(el.pHead,'arr',arr);setC(el.pHead,'dep',p.kind==='DEP');setC(el.pHead,'out',p.kind==='OUT');
  if(el.bIls._d!==ils){el.bIls._d=ils;el.bIls.disabled=ils}
@@ -1057,11 +1070,13 @@ function updatePanel(){
  }
 }
 function cmd(fn){const p=game.sel;if(!p||p.state!=='fly'||game.over)return;fn(p);SFX.ack();updatePanel()}
-const spdSay=['réduisez vitesse lente','vitesse normale','augmentez vitesse'];
 const doHdg=(p,h,dir)=>{setHeading(p,h,dir);sayHeading(p)};
 hBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{const d=+b.dataset.h;doHdg(p,Math.round((p.tHdg+d)/5)*5,Math.sign(d))})));
 aBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setAlt(p,p.tAlt+ +b.dataset.a);sayAlt(p)})));
-segBtns.forEach((b,i)=>b.addEventListener('click',()=>cmd(p=>{setSpeed(p,i);radio(p,'spd',spdSay[i])})));
+segBtns.forEach((b,i)=>b.addEventListener('click',()=>cmd(p=>{setSpeed(p,i);sayKt(p)})));
+kBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setKt(p,p.tKt+ +b.dataset.k);sayKt(p)})));
+el.sSpd.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){setKt(p,+el.sSpd.value);sayKt(p);el.sSpd._v=el.sSpd.value;updatePanel()}});
+el.sSpd.addEventListener('change',()=>SFX.ack());
 el.sHdg.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){doHdg(p,+el.sHdg.value,0);el.sHdg._v=el.sHdg.value;updatePanel()}});
 el.sHdg.addEventListener('change',()=>SFX.ack());
 el.sAlt.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'){setAlt(p,+el.sAlt.value);sayAlt(p);el.sAlt._v=el.sAlt.value;updatePanel()}});
@@ -1150,7 +1165,8 @@ window.addEventListener('keydown',e=>{
  else if(k==='ArrowRight'){e.preventDefault();cmd(p=>doHdg(p,Math.round((p.tHdg+step)/5)*5,1))}
  else if(k==='ArrowUp'){e.preventDefault();cmd(p=>{setAlt(p,p.tAlt+1000);sayAlt(p)})}
  else if(k==='ArrowDown'){e.preventDefault();cmd(p=>{setAlt(p,p.tAlt-1000);sayAlt(p)})}
- else if(k==='1'||k==='2'||k==='3')cmd(p=>{setSpeed(p,+k-1);radio(p,'spd',spdSay[+k-1])});
+ else if(k==='1'||k==='2'||k==='3')cmd(p=>{setSpeed(p,+k-1);sayKt(p)});
+ else if(k==='+'||k==='='||k==='-'||k==='_'){e.preventDefault();cmd(p=>{setKt(p,p.tKt+(k==='+'||k==='='?10:-10));sayKt(p)})}
  else if(k==='h'||k==='H')cmd(toggleHold);
  else if(k==='c'||k==='C')cmd(toggleIls);
 });
