@@ -158,7 +158,7 @@ Quatre situations avec un objectif et un temps limité, sur l'aérodrome choisi 
 Un affichage simplifié s'active tout seul sur téléphone (désactivable dans Réglages → « Affichage sur téléphone ») :
 - **Toucher un avion ouvre le menu rapide** autour de lui (Autorisé, Direct, Attente, ±1000 ft, Remise de gaz, Autorisé décollage) ; la fiche complète est dans « Fiche ». Glisser depuis l'avion donne toujours un cap.
 - **Étiquettes sur une ligne** (indicatif et niveau) ; l'étiquette complète s'affiche pour l'avion sélectionné.
-- **Radar épuré** : sans graduations, noms des secteurs voisins ni terrains alentour.
+- **Radar plus discret** : graduations, secteurs voisins et terrains restent affichés, en plus léger.
 - **Messages sur une seule ligne en bas**, au-dessus de la radio, au lieu de cartes par-dessus le radar.
 - **Zones de toucher plus grandes** et **un avion de moins** en même temps (sauf défi du jour, scénarios et tutoriel, pour que tout le monde joue la même chose).
 
