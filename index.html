@@ -798,7 +798,7 @@ function fixPos(n){
 const LEVELS={
  easy:{n:'Découverte',d:"3 à 5 avions, carburant large, pas d'orage, urgences rares.",n0:3,nMax:5,ramp:90,gap:22,fuel:1.3,storm:0,emg:.12,dep:.2,wind:.25,mil:.2},
  normal:{n:'Normal',d:'4 à 7 avions, orages, urgences de temps en temps.',n0:4,nMax:7,ramp:75,gap:15,fuel:1,storm:1,emg:.22,dep:.25,wind:.45,mil:.4},
- expert:{n:'Expert',d:"5 à 9 avions, carburant serré, orages fréquents, plus d'urgences.",n0:5,nMax:9,ramp:60,gap:11,fuel:.85,storm:2,emg:.32,dep:.3,wind:.6,mil:.55}};
+ expert:{n:'Expert',d:"5 à 9 avions, carburant serré, orages fréquents, plus d'urgences.",n0:5,nMax:9,ramp:60,gap:11,fuel:.85,storm:2,emg:.32,dep:.3,wind:.6,mil:.55,ho:true}};
 let lvKey=store.get('atc_lv');if(!LEVELS[lvKey]||!lvOpen(lvKey))lvKey='normal';let LV=LEVELS[lvKey];
 const bestKey=k=>'atc_best_'+apKey+'_'+k;
 const loadBest=k=>+(store.get(bestKey(k))||0);
@@ -826,7 +826,7 @@ function noteLandingAirport(){
  if(['LFJY','LFJL','LFST'].every(k=>a.includes(k)))unlock('tour');
 }
 const game={running:false,tuto:false,lastTO:-99,paused:false,over:null,time:0,score:0,handled:0,landed:0,exited:0,missed:0,streak:0,journal:[],storm:null,stormT:50,wxAcc:0,lost:0,timeScale:1,sel:null,ra:false,pairs:[],penAcc:0,spawnT:1,spawned:0,best:+(store.get('atc_best')||0)};
-let planes=[],floaters=[],ckeys=new Set(),uid=0,lastRadio=null,sweepClock=0,tcasT=0,drag=null,muted=store.get('atc_mute')==='1',hintShown=false;
+const ZK=1.12;let ext=[];let planes=[],floaters=[],ckeys=new Set(),uid=0,lastRadio=null,sweepClock=0,tcasT=0,drag=null,muted=store.get('atc_mute')==='1',hintShown=false;
 
 /* ---------- Audio (Web Audio, synthétique) ---------- */
 let AC=null,master=null,fxBus=null,rxBus=null;
@@ -898,8 +898,8 @@ function resize(){
  SL=(VL?0:parseFloat(cs.paddingLeft)||0)+mg;SR=(parseFloat(cs.paddingRight)||0)+mg;
  const rs=document.documentElement.style;rs.setProperty('--top',HUD_H+'px');rs.setProperty('--bot',RAD_H+'px');rs.setProperty('--left',VL+'px');
  const aw=Math.max(200,W-VL-SL-SR),ah=Math.max(120,H-HUD_H-RAD_H-(W<=900?6:0));
- wscale=Math.max(Math.min(aw,ah)/60,Math.max(aw,ah)/96);
- cx0=VL+SL+aw/2;cy0=HUD_H+(W<=900?3:0)+ah/2;halfW=aw/2/wscale;halfH=ah/2/wscale;
+ wscale=Math.max(Math.min(aw,ah)/60,Math.max(aw,ah)/96)/ZK;
+ cx0=VL+SL+aw/2;cy0=HUD_H+(W<=900?3:0)+ah/2;halfW=aw/2/wscale/ZK;halfH=ah/2/wscale/ZK;
  applyView(false);
  for(const p of planes){p.x=clamp(p.x,-halfW+.6,halfW-.6);p.y=clamp(p.y,-halfH+.6,halfH-.6)}
  buildBg();
@@ -937,7 +937,9 @@ function buildBg(){
  const fs=(W<600?10:11)*SET.txt,F=(w,z)=>`${w} ${z}px ${MONO}`;
  b.textAlign='center';b.textBaseline='middle';b.lineCap='butt';
  // limite de secteur
- {const[x0,y0]=toS(-halfW,-halfH),[x1,y1]=toS(halfW,halfH);b.strokeStyle=COL.ring;b.lineWidth=1;b.setLineDash([8,5]);b.strokeRect(x0+3.5,y0+3.5,x1-x0-7,y1-y0-7);b.setLineDash([])}
+ {const[x0,y0]=toS(-halfW,-halfH),[x1,y1]=toS(halfW,halfH);
+  b.save();b.fillStyle=document.documentElement.dataset.mode==='day'?'rgba(15,23,42,.07)':'rgba(0,0,0,.34)';b.beginPath();b.rect(-5,-5,W+10,H+10);b.rect(x0,y0,x1-x0,y1-y0);b.fill('evenodd');b.restore();
+  b.strokeStyle=COL.ring;b.globalAlpha=.9;b.lineWidth=1.3;b.setLineDash([10,5]);b.strokeRect(x0+.5,y0+.5,x1-x0-1,y1-y0-1);b.setLineDash([]);b.globalAlpha=1}
  // anneaux de distance tous les 5 NM
  const maxR=Math.hypot(halfW,halfH);b.font=F(400,fs);
  for(let r=5;r<maxR;r+=5){
@@ -1049,12 +1051,38 @@ function clearTakeoff(p){
  p.rad={};radio(p,'nav',`décollage autorisé piste ${AP.num}, route ${GATES[p.mission].name}`);radio(p,'alt',`montez ${p.tAlt} ft`);
  SFX.ack();updatePanel();trafficT=1;
 }
+function enterZone(p){
+ planes.push(p);SFX.spawn();
+ if(p.pre){p.pre=false;p.trail=[];
+  if(LV.ho&&!game.daily&&!game.scn){p.ho=game.time+25;toast(`${p.cs} en transfert : touchez-le pour l'accepter`,'arr')}
+  else{p.rad=p.radIn;p.radT=game.time}
+ }
+ if(p.prio){const[m,k]=EMG[p.prio.type];toast(m.replace('{cs}',p.cs),k);SFX.prio();if(k==='bad')buzz([90,60,90])}
+ if(p.nordo){toast(`${p.cs} sans contact radio (transpondeur 7600) : contournez-le`,'warn');SFX.prio()}
+}
+function acceptHo(p,late){
+ if(!p||!p.ho)return;p.ho=0;p.rad=p.radIn;p.radT=game.time;
+ if(late){game.score=Math.max(0,game.score-30);logFlight(p,'bounce',-30,'Transfert accepté en retard');streakBreak('transfert');toast(`${p.cs} : transfert accepté d'office · −30`,'warn');SFX.warn()}
+ else SFX.ack();
+}
+function updateExt(dt){
+ const vx=halfW*ZK+2.5,vy=halfH*ZK+2.5;
+ for(const q of ext){
+  const u=dirV(q.hdg);q.x+=u[0]*q.v*dt;q.y+=u[1]*q.v*dt;
+  q.trailT=(q.trailT||0)+dt;if(q.trailT>=1.5){q.trailT=0;q.trail.push([q.x,q.y]);if(q.trail.length>4)q.trail.shift()}
+  if(q.pre){if(Math.abs(q.x)<halfW-.2&&Math.abs(q.y)<halfH-.2){q.gone=true;enterZone(q)}}
+  else if(Math.abs(q.x)>vx||Math.abs(q.y)>vy)q.gone=true;
+ }
+ if(ext.some(q=>q.gone))ext=ext.filter(q=>!q.gone);
+ for(const p of planes)if(p.ho&&game.time>=p.ho)acceptHo(p,true);
+}
 function spawnGate(kind){
  for(const gid of shuffle(GIDS.slice())){
   const[gx,gy]=gatePos(gid),u=dirV(gateInb(gid)),lat=rand(-3,3),tg=[-u[1],u[0]];
   const px=gx+u[0]*1.2+tg[0]*lat,py=gy+u[1]*1.2+tg[1]*lat;
-  if(planes.some(p=>Math.hypot(p.x-px,p.y-py)<5))continue;
-  const alt=shuffle([6,7,8,9,10]).map(a=>a*1000).find(a=>!planes.some(p=>Math.hypot(p.x-px,p.y-py)<12&&Math.abs(p.alt-a)<1500));
+  const occ=planes.concat(ext.filter(q=>q.pre).map(q=>({x:q.ent[0],y:q.ent[1],alt:q.alt})));
+  if(occ.some(p=>Math.hypot(p.x-px,p.y-py)<5))continue;
+  const alt=shuffle([6,7,8,9,10]).map(a=>a*1000).find(a=>!occ.some(p=>Math.hypot(p.x-px,p.y-py)<12&&Math.abs(p.alt-a)<1500));
   if(!alt)continue;
   const[cs,type]=newCallsign(),T=TYPES[type];
   const mission=kind==='ARR'?'ARR':pick1(GIDS.filter(g=>g!==gid));
@@ -1093,13 +1121,17 @@ const EMG={MAYDAY:["MAYDAY MAYDAY · {cs} carburant bas, priorité à l'atterris
 function spawn(){
  if(game.tuto){game.spawnT=999;return}
  const maxN=Math.min(LV.n0+Math.floor(game.time/LV.ramp),LV.nMax);
- if(planes.length>=maxN){game.spawnT=3;return}
+ if(planes.length+ext.filter(q=>q.pre).length>=maxN){game.spawnT=3;return}
  const r=RNG(),pa=LV.arr!=null?LV.arr:.5,kind=r<pa?'ARR':r<pa+LV.dep?'DEP':'OUT';
  const p=(kind==='DEP'&&spawnDep())||spawnGate(kind==='DEP'?'OUT':kind);
  if(!p){game.spawnT=2;return}
- planes.push(p);game.spawned++;SFX.spawn();
- if(p.prio){const[m,k]=EMG[p.prio.type];toast(m.replace('{cs}',p.cs),k);SFX.prio();if(k==='bad')buzz([90,60,90])}
- if(p.nordo){toast(`${p.cs} sans contact radio (transpondeur 7600) : contournez-le`,'warn');SFX.prio()}
+ game.spawned++;
+ if(p.state==='fly'){
+  // l'avion arrive du secteur voisin : il vole en ligne droite hors zone pendant 25 à 35 s avant d'entrer
+  const u=dirV(p.hdg),back=p.v*(game.time<20?rand(3,6):rand(25,35))+1.5;p.ent=[p.x,p.y];p.x-=u[0]*back;p.y-=u[1]*back;p.pre=true;p.trail=[];
+  p.radIn=p.rad;p.rad=null;ext.push(p);return;
+ }
+ enterZone(p);
  if(p.state==='ground')toast(`${p.cs} prêt au départ, point d'arrêt piste ${AP.num}`,'ok');
  game.spawnT=Math.max(LV.gap,24-game.time/30)*rand(1,1.15);
 }
@@ -1174,7 +1206,7 @@ function land(p){
  floater(p.x,p.y,'+'+pts,fast?COL.gold:COL.arr);toast(`${p.cs} posé piste ${AP.num} · +${pts}${m>1?' (×1.5)':''}${fast?' · bonus prioritaire':''}`,'arr');SFX.land();
 }
 function leave(p){
- p.dead=true;
+ p.dead=true;ext.push({cs:p.cs,code:p.code,type:p.type,x:p.x,y:p.y,hdg:p.hdg,alt:p.alt,v:p.v,trail:p.trail.slice(),post:true,id:p.id});
  const qx=clamp(p.x,-halfW,halfW),qy=clamp(p.y,-halfH,halfH);let near=null,nd=1e9;
  for(const id of GIDS){const g=gatePos(id),d=Math.hypot(g[0]-qx,g[1]-qy);if(d<nd){nd=d;near=id}}
  const edge=nd<=GATE_HALF+.5?near:null,off=0;
@@ -1325,6 +1357,7 @@ function update(dt){
   // sortie d'espace
   if(p.state==='fly'&&!p.hold&&(Math.abs(p.x)>halfW+.3||Math.abs(p.y)>halfH+.3))leave(p);
  }
+ updateExt(dt);
  while(game.wxAcc>=1){game.wxAcc--;game.score=Math.max(0,game.score-1)}
  if(planes.some(p=>p.dead)){if(game.sel&&game.sel.dead)select(null);planes=planes.filter(p=>!p.dead)}
  conflicts(dt);if(game.over)return;
@@ -1550,6 +1583,28 @@ function render(now){
   }else{ctx.strokeStyle=COL.amber;ctx.globalAlpha=.7;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx2,by);ctx.stroke()}
   ctx.restore();
  }
+ // trafic hors zone (gris, non contrôlé)
+ if(ext.length&&!rp){
+  const L0=VL+SL+14,R0=W-SR-14,T0=HUD_H+14,B0=H-RAD_H-14;
+  ctx.save();ctx.font=`${fs-1}px ${MONO}`;ctx.textBaseline='middle';
+  for(const q of ext){
+   const[sx,sy]=toS(q.x,q.y),vis=sx>=L0-8&&sx<=R0+8&&sy>=T0-8&&sy<=B0+8;
+   ctx.globalAlpha=q.post?.45:.7;ctx.fillStyle=COL.mute;ctx.strokeStyle=COL.mute;
+   if(vis){
+    for(let i=0;i<q.trail.length;i++){const[tx,ty]=toS(q.trail[i][0],q.trail[i][1]);ctx.fillRect(tx-1,ty-1,2,2)}
+    const u=dirV(q.hdg);ctx.save();ctx.translate(sx,sy);ctx.rotate(q.hdg*D2R);ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(4.5,5);ctx.lineTo(0,2.5);ctx.lineTo(-4.5,5);ctx.closePath();ctx.fill();ctx.restore();
+    ctx.textAlign='left';ctx.fillText(`${q.cs} ${String(Math.round(q.alt/100)).padStart(3,'0')}`,sx+9,sy-9);
+   }else if(q.pre){
+    // repère au bord de l'écran avec le temps avant l'entrée
+    const ex=clamp(sx,L0,R0),ey=clamp(sy,T0,B0),a=Math.atan2(sy-ey,sx-ex);
+    const eta=Math.max(0,Math.round((Math.max(Math.abs(q.x)-halfW,Math.abs(q.y)-halfH,0))/q.v));
+    ctx.save();ctx.translate(ex,ey);ctx.rotate(a);ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(-4,-5);ctx.lineTo(-4,5);ctx.closePath();ctx.fill();ctx.restore();
+    const lx=ex<(L0+R0)/2?ex+9:ex-9;ctx.textAlign=ex<(L0+R0)/2?'left':'right';
+    ctx.fillText(`${q.cs} ${String(Math.round(q.alt/100)).padStart(3,'0')} · ${eta}s`,lx,ey+(ey<(T0+B0)/2?10:-10));
+   }
+  }
+  ctx.restore();
+ }
  // annonce du changement de piste
  if(game.windPh===1&&!rp){const B=AIRPORTS[AP.code],t=Math.max(0,Math.ceil(game.windSw-game.time)),txt=t>0?`CHANGEMENT DE PISTE → ${AP.rev?B.num:B.opp} DANS ${t} s`:`CHANGEMENT DE PISTE → ${AP.rev?B.num:B.opp} : DERNIERS EN FINALE`;
   ctx.save();ctx.font=`bold ${fs+1}px ${MONO}`;ctx.textAlign='center';ctx.textBaseline='middle';const tw=ctx.measureText(txt).width+20,bx=VL+SL+(W-VL-SL-SR)/2,by=W<=700?H-RAD_H-72:HUD_H+18;
@@ -1624,8 +1679,8 @@ function drawPlane(p,now,sweep,fs){
  const alt=Math.round(p.alt/100),ta=Math.round(p.tAlt/100);
  const arrow=Math.abs(p.tAlt-p.alt)>30?(p.tAlt>p.alt?'↑':'↓')+pad3(ta):'    ';
  const pOn=p.prio&&game.time<=p.prio.dl;
- const badge=p.alert===2?'TCAS':p.wake?'SILLAGE':p.inMil?'ZONE':deaf(p)?'NORDO':p.prio?p.prio.type+(pOn?' '+Math.ceil(p.prio.dl-game.time)+'s':''):(p.kind||'ARR')+(p.heavy?' H':'');
- const bcol=p.alert===2||p.inMil?COL.red:p.wake||deaf(p)?COL.amber:p.prio?COL.gold:isSel?COL.sel:COL.mute;
+ const badge=p.ho?'TRANSFERT '+Math.max(0,Math.ceil(p.ho-game.time))+'s':p.alert===2?'TCAS':p.wake?'SILLAGE':p.inMil?'ZONE':deaf(p)?'NORDO':p.prio?p.prio.type+(pOn?' '+Math.ceil(p.prio.dl-game.time)+'s':''):(p.kind||'ARR')+(p.heavy?' H':'');
+ const bcol=p.ho?COL.cy:p.alert===2||p.inMil?COL.red:p.wake||deaf(p)?COL.amber:p.prio?COL.gold:isSel?COL.sel:COL.mute;
  const l2=pad3(alt)+arrow+' '+Math.round(p.v*KT);
  const pct=Math.round(p.fuel/p.cap*100);
  const st=p.state==='ils'?AP.app.replace(' ',''):p.mission==='ARR'?(p.cleared?'CLR':''):'→'+GATES[p.mission].name;
@@ -1675,6 +1730,7 @@ function toast(msg,kind='ok'){
 }
 function select(p){
  if(game.sel===p)return;
+ if(p&&p.ho)acceptHo(p);
  game.sel=p;el.panel.hidden=!p;document.body.classList.toggle('psel',!!p);trafficT=1;
  if(p){SFX.select();if(!hintShown){hintShown=true;el.hint.hidden=true}updatePanel()}
 }
@@ -1754,7 +1810,7 @@ function doUndo(){
  if(alt)sayAlt(p);if(spd)sayKt(p);if(ils)radio(p,'ils',p.cleared?'autorisé '+AP.app:"annulez l'autorisation d'approche");
  SFX.ack();toast(`${p.cs} : instruction annulée`,'arr');updatePanel();
 }
-function cmd(fn,p0){const p=p0||game.sel;if(!p||p.state!=='fly'||game.over)return;if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}pushUndo(p);fn(p);SFX.ack();updatePanel()}
+function cmd(fn,p0){const p=p0||game.sel;if(!p||p.state!=='fly'||game.over)return;if(p.ho)acceptHo(p);if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}pushUndo(p);fn(p);SFX.ack();updatePanel()}
 const doHdg=(p,h,dir)=>{setHeading(p,h,dir);sayHeading(p)};
 hBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{const d=+b.dataset.h;doHdg(p,Math.round((p.tHdg+d)/5)*5,Math.sign(d))})));
 aBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setAlt(p,p.tAlt+ +b.dataset.a);sayAlt(p)})));
@@ -1845,7 +1901,7 @@ $('bTheme2').addEventListener('click',()=>setMode(mode==='day'?'night':'day'));
 let trafficT=1;const rows=new Map(),chips=new Map();
 const rankOf=p=>(p.alert===2?0:(p.prio&&game.time<=p.prio.dl)||deaf(p)?1:p.fuel<50&&p.state!=='ground'?2:p.state==='ils'?3:p.mission==='ARR'?4:p.state==='ground'?5:6)*1e4+Math.min(9999,p.fuel);
 function statusOf(p){
- if(p.alert===2)return['TCAS','r'];if(p.inMil)return['Zone '+(game.mil?game.mil.name:'militaire'),'r'];if(p.wake)return['Sillage '+p.wake.gap.toFixed(1)+' NM','a'];if(p.state==='ground')return['Au sol '+mmss(p.wait),p.wait>90?'r':'a'];if(deaf(p))return['Sans radio '+mmss(p.nordo-game.time),'r'];if(p.state==='ils')return[AP.app,'g'];
+ if(p.ho)return['Transfert à accepter','c'];if(p.alert===2)return['TCAS','r'];if(p.inMil)return['Zone '+(game.mil?game.mil.name:'militaire'),'r'];if(p.wake)return['Sillage '+p.wake.gap.toFixed(1)+' NM','a'];if(p.state==='ground')return['Au sol '+mmss(p.wait),p.wait>90?'r':'a'];if(deaf(p))return['Sans radio '+mmss(p.nordo-game.time),'r'];if(p.state==='ils')return[AP.app,'g'];
  if(p.prio&&game.time<=p.prio.dl)return[p.prio.type+' '+Math.ceil(p.prio.dl-game.time)+'s','p'];
  if(p.hold)return['Attente','a'];if(p.inCb)return['Turbulences','a'];if(p.cleared)return['Autorisé '+AP.kind,'c'];
  if(p.star)return['STAR '+starName(p.entry),'c'];if(p.direct)return['Direct '+fixName(p.direct),'c'];if(p.auto)return['Route auto','c'];return['',''];
@@ -1878,7 +1934,8 @@ function renderTraffic(){
   const fin=planes.filter(p=>p.state==='ils').map(p=>({p,d:ilsGeo(p.x,p.y).along})).sort((a,b)=>a.d-b.d);
   const clr=planes.filter(p=>p.cleared&&p.state==='fly').length,gq=planes.filter(p=>p.state==='ground').length;
   const rw=fin.length?`Finale : <b>${esc(fin[0].p.cs)}</b> à ${fin[0].d.toFixed(1)} NM`+(fin.length>1?` · ${fin.length-1} derrière`:'')+(clr?` · ${clr} autorisé${clr>1?'s':''}`:''):clr?`Piste ${AP.num} libre · ${clr} arrivée${clr>1?'s':''} autorisée${clr>1?'s':''}`:'Piste '+AP.num+' libre';
-  const rw2=rw+(gq?` · ${gq} départ${gq>1?'s':''} au sol`:'');
+  const nIn=ext.filter(q=>q.pre).length;
+  const rw2=rw+(gq?` · ${gq} départ${gq>1?'s':''} au sol`:'')+(nIn?` · ${nIn} entrant${nIn>1?'s':''}`:'');
   if(el.sRwy._v!==rw2){el.sRwy._v=rw2;el.sRwy.innerHTML=rw2}
   syncOrder(el.sList,list,rows,mkRow).forEach((b,i)=>{
    const p=list[i],r=b._,st=statusOf(p),alt=Math.round(p.alt/100),ta=Math.round(p.tAlt/100),pct=Math.round(p.fuel/p.cap*100);
@@ -2120,7 +2177,7 @@ $('bEndNo').addEventListener('click',()=>{show('oEnd',false);if(endFromPause)sho
 $('bEndYes').addEventListener('click',()=>{show('oEnd',false);show('oPause',false);game.paused=false;setPauseIcon(false);gameOver('end',[])});
 $('bAgain').addEventListener('click',()=>{ensureAudio();startGame(false,!!game.daily,game.scn)});
 $('bTuto').addEventListener('click',()=>{ensureAudio();startGame(true)});
-function toMenu(){tu=null;game.daily=null;game.scn=null;game.mil=null;if(AP.rev)setRunway(false);RNG=Math.random;if(AP.code!==apUser)setAirport(apUser,true);game.running=false;game.over=null;game.tuto=false;planes=[];select(null);setLog(false);
+function toMenu(){tu=null;ext=[];game.daily=null;game.scn=null;game.mil=null;if(AP.rev)setRunway(false);RNG=Math.random;if(AP.code!==apUser)setAirport(apUser,true);game.running=false;game.over=null;game.tuto=false;planes=[];select(null);setLog(false);
  document.body.classList.remove('tuto');$('coach').hidden=true;['oOver','oPause','oShare'].forEach(i=>show(i,false));$('toasts').innerHTML='';showStart()}
 $('bMenu').addEventListener('click',toMenu);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.running&&!game.over&&!game.paused)setPause(true)});
@@ -2148,7 +2205,7 @@ function startGame(tuto,daily,scn){
  $('hTimeL').textContent=daily||scn?'Reste':'Service';
  document.body.classList.toggle('tuto',tuto);$('coach').hidden=!tuto;tu=null;
  setLog(false);
- planes=[];floaters=[];ckeys=new Set();drag=null;game.sel=null;el.panel.hidden=true;lastRadio=null;
+ planes=[];ext=[];floaters=[];ckeys=new Set();drag=null;game.sel=null;el.panel.hidden=true;lastRadio=null;
  $('toasts').innerHTML='';show('oStart',false);show('oOver',false);show('oPause',false);
  setPauseIcon(false);
  if(!hintShown&&SET.hint)el.hint.hidden=false;

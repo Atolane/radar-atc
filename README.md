@@ -107,6 +107,15 @@ Ces événements arrivent **au hasard** : certaines parties en ont, d'autres non
 - **Arrivées par STAR** : environ 7 arrivées sur 10 entrent sur une route (par exemple DIK1A : DIK → MTZ → IF) et descendent seules vers 5000 ft. À vous de les espacer, de les faire descendre et d'autoriser l'approche. Un cap ou une attente leur fait quitter la STAR.
 - **Remise de gaz** : bouton dans la fiche d'un avion établi en finale, ou appui long sur lui.
 
+## Trafic des alentours (comme Aurora)
+
+La zone de contrôle est le rectangle en pointillés ; autour, une bande assombrie montre le trafic des secteurs voisins, en gris et non contrôlable.
+
+- Les arrivées et transits apparaissent d'abord comme un **repère au bord de l'écran** (indicatif, niveau et temps avant l'entrée), puis en gris dans la bande, 25 à 35 secondes avant d'entrer.
+- À l'entrée, le pilote se présente et l'avion devient le vôtre. **En Expert**, il faut toucher l'avion pour accepter le transfert dans les 25 secondes (sinon −30).
+- Un départ ou un transit qui sort continue en gris dans la bande avant de disparaître.
+- La liste de trafic indique le nombre d'avions entrants.
+
 ## Scénarios
 
 Quatre situations avec un objectif et un temps limité, sur l'aérodrome choisi : **Rush du matin** (10 posés en 10 min), **Brouillard** (approches seulement, 4 NM en finale, 8 posés en 8 min), **Panne radar partielle** (un quart de l'écran sans étiquettes, 8 min sans TCAS), **Journée agitée** (vent et zone militaire garantis, 800 points en 10 min). Les scénarios réussis sont cochés.
