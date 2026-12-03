@@ -144,10 +144,11 @@ Les autres arrivées et départs de Strasbourg sont guidés au radar, faute de c
 
 La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygone au trait clair). Autour, une bande assombrie montre les secteurs voisins (limites en tirets et noms indicatifs : Reims ACC, Luxembourg, Langen…), les terrains des alentours (Nancy-Essey, Étain, Ochey, Haguenau, Colmar, Baden-Baden… positions approximatives) et le trafic voisin, en gris et non contrôlable.
 
-- Les arrivées et transits apparaissent d'abord comme un **repère au bord de l'écran** (indicatif, niveau et temps avant l'entrée), puis en gris dans la bande, 25 à 35 secondes avant d'entrer.
+- Les arrivées et transits apparaissent d'abord comme un **repère au bord de l'écran** (indicatif, niveau et temps avant l'entrée), puis en gris dans la bande, 35 à 50 secondes avant d'entrer.
 - À l'entrée, le pilote se présente et l'avion devient le vôtre. **En Expert**, il faut toucher l'avion pour accepter le transfert dans les 25 secondes (sinon −30).
 - Un départ ou un transit qui sort continue en gris dans la bande avant de disparaître.
 - La liste de trafic indique le nombre d'avions entrants.
+- **Vue large** : dézoomez (pincer, molette, ou double toucher sur le fond) jusqu'à ×0,5 pour voir le trafic voisin 35 à 50 secondes avant son entrée ; le bouton « Vue secteur » ou un nouveau double toucher revient à la vue normale.
 
 ## Scénarios
 
