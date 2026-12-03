@@ -109,7 +109,7 @@ Ces événements arrivent **au hasard** : certaines parties en ont, d'autres non
 
 ## Trafic des alentours (comme Aurora)
 
-La zone de contrôle est le rectangle en pointillés ; autour, une bande assombrie montre le trafic des secteurs voisins, en gris et non contrôlable.
+La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygone au trait clair). Autour, une bande assombrie montre les secteurs voisins (limites en tirets et noms indicatifs : Reims ACC, Luxembourg, Langen…), les terrains des alentours (Nancy-Essey, Étain, Ochey, Haguenau, Colmar, Baden-Baden… positions approximatives) et le trafic voisin, en gris et non contrôlable.
 
 - Les arrivées et transits apparaissent d'abord comme un **repère au bord de l'écran** (indicatif, niveau et temps avant l'entrée), puis en gris dans la bande, 25 à 35 secondes avant d'entrer.
 - À l'entrée, le pilote se présente et l'avion devient le vôtre. **En Expert**, il faut toucher l'avion pour accepter le transfert dans les 25 secondes (sinon −30).
