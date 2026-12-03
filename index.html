@@ -706,7 +706,7 @@ const GIDS=['N','E','S','W'];
 let FIXES=[];
 
 /* ---------- Vue ---------- */
-let W=0,H=0,DPR=1,HUD_H=50,RAD_H=36,VL=0,scale=10,cx=0,cy=0,halfW=40,halfH=30;
+let W=0,H=0,DPR=1,HUD_H=50,RAD_H=36,VL=0,SL=0,SR=0,scale=10,cx=0,cy=0,halfW=40,halfH=30;
 const toS=(x,y)=>[cx+x*scale,cy+y*scale];
 const toW=(sx,sy)=>[(sx-cx)/scale,(sy-cy)/scale];
 function gatePos(id){const u=dirV(GATES[id].b),t=Math.min(u[0]?halfW/Math.abs(u[0]):1e9,u[1]?halfH/Math.abs(u[1]):1e9);return[u[0]*t,u[1]*t]}
@@ -815,10 +815,14 @@ function resize(){
  HUD_H=getComputedStyle(strip).display!=='none'?strip.getBoundingClientRect().bottom:$('hud').getBoundingClientRect().bottom;
  RAD_H=$('radio').offsetHeight;
  VL=sideVis?Math.round(side.getBoundingClientRect().right):0;
+ // zones sûres (encoche, coins arrondis) + petite marge pour que rien ne touche le bord sur téléphone
+ let pr=document.getElementById('safeProbe');if(!pr){pr=document.createElement('div');pr.id='safeProbe';pr.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)';document.body.appendChild(pr)}
+ const cs=getComputedStyle(pr),mg=W<=900?8:0;
+ SL=(VL?0:parseFloat(cs.paddingLeft)||0)+mg;SR=(parseFloat(cs.paddingRight)||0)+mg;
  const rs=document.documentElement.style;rs.setProperty('--top',HUD_H+'px');rs.setProperty('--bot',RAD_H+'px');rs.setProperty('--left',VL+'px');
- const aw=Math.max(200,W-VL),ah=Math.max(120,H-HUD_H-RAD_H);
+ const aw=Math.max(200,W-VL-SL-SR),ah=Math.max(120,H-HUD_H-RAD_H-(W<=900?6:0));
  wscale=Math.max(Math.min(aw,ah)/60,Math.max(aw,ah)/96);
- cx0=VL+aw/2;cy0=HUD_H+ah/2;halfW=aw/2/wscale;halfH=ah/2/wscale;
+ cx0=VL+SL+aw/2;cy0=HUD_H+(W<=900?3:0)+ah/2;halfW=aw/2/wscale;halfH=ah/2/wscale;
  applyView(false);
  for(const p of planes){p.x=clamp(p.x,-halfW+.6,halfW-.6);p.y=clamp(p.y,-halfH+.6,halfH-.6)}
  buildBg();
@@ -1456,8 +1460,8 @@ function drawPlane(p,now,sweep,fs){
  ctx.font=f2;const w2=ctx.measureText(l2).width;ctx.font=f3;const w3=ctx.measureText(l3).width;
  const w=Math.max(w1+6+wb,w2,w3),h=lh*3-2;
  let lx=sx+14,ly=sy-14-h;
- if(lx+w>W-4)lx=sx-14-w;
- if(lx<VL+4)lx=sx+14;
+ if(lx+w>W-SR+4)lx=sx-14-w;
+ if(lx<VL+SL-4)lx=sx+14;
  if(ly<HUD_H+4)ly=sy+14;
  if(ly+h>H-RAD_H-4)ly=H-RAD_H-4-h;
  // ligne de rappel
@@ -2065,6 +2069,7 @@ function frame(now){
  trafficT+=rdt;if(trafficT>.25){trafficT=0;renderTraffic()}
  requestAnimationFrame(frame);
 }
+window.addEventListener('orientationchange',()=>setTimeout(resize,250));
 window.addEventListener('resize',resize);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildBg).catch(()=>{});
 setMute(muted);setAirport(apKey);setMode(mode);resize();showStart();requestAnimationFrame(frame);
