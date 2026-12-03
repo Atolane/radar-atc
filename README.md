@@ -97,6 +97,17 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe s
 
 Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 199, descendez 3000 ft, autorisé ILS 23 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 199, descend 3000 ft, autorisé ILS 23, AFR123 »*), avec un bruit de squelch radio.
 
+## Confort et réglages
+
+- **Appui long sur un avion** (ou clic droit) : menu rapide en cercle autour de l'avion (approche, direct, attente, ±1000 ft, fiche).
+- **Annuler** : la dernière instruction peut être annulée pendant 20 secondes (bouton « Annuler », Ctrl+Z ou U). Le pilote reçoit la correction à la radio.
+- **Étiquettes** : elles se placent automatiquement pour ne pas se chevaucher ; les avions au sol s'empilent proprement.
+- **Messages** : un message répété s'affiche une seule fois avec « ×2 », « ×3 »…
+- **Menu ⋯** : son, mode jour/nuit, journal et réglages (sur téléphone, la barre du haut garde seulement pause, vitesse, menu et fin de service).
+- **Réglages** : taille du texte sur le radar, couleurs pour daltoniens, thème, vibrations, volume des bips et de la radio séparés, conseil de démarrage.
+- **Règles du jeu** dans un écran à part, pour un accueil plus court.
+- L'écran reste allumé pendant une partie, et le jeu se met en pause tout seul si vous quittez l'app.
+
 ## Score
 
 | Événement | Points |

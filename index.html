@@ -375,6 +375,30 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
 [data-mode=day] #oStart .cta{background:#FFFFFF;box-shadow:0 -12px 24px rgba(255,255,255,.9)}
 [data-mode=day] .glass,[data-mode=day] .toast{box-shadow:0 8px 24px rgba(15,23,42,.12)}
 [data-mode=day] .card{box-shadow:0 24px 60px rgba(15,23,42,.18)}
+/* ---------- confort ---------- */
+.ov2{z-index:12}
+.links{display:flex;gap:8px;margin:8px 0 0}.links button{flex:1;height:36px;min-height:36px;font-size:13px}
+.setl{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.setr{display:flex;flex-direction:column;gap:2px}.setr>span{font-size:13px;color:var(--mute)}.setr>span b{color:var(--ink);font:600 12px var(--mono);margin-left:6px}
+.setr .seg{margin-top:4px}.setr .seg button{height:34px;min-height:34px}
+.setr input[type=range]{width:100%;margin-top:6px}
+#moreMenu{position:fixed;z-index:12;top:calc(48px + var(--st) + 6px);right:calc(8px + var(--sr));display:flex;flex-direction:column;padding:6px;border-radius:12px;min-width:190px;gap:2px}
+#moreMenu button{justify-content:flex-start;text-align:left;height:40px;min-height:40px;border:0;background:transparent;padding:0 12px;font-size:14px}
+#moreMenu button:hover{background:rgba(255,255,255,.06)}
+#bUndo{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(var(--bot) + 12px);height:38px;min-height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line2)}
+.pundo{height:30px;min-height:30px;padding:0 10px;font-size:12.5px;color:var(--cy);white-space:nowrap}
+#radial{position:fixed;inset:0;z-index:9;pointer-events:none}
+#radial .rc{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--mono);color:var(--ink);background:rgba(56,189,248,.12);border:1.5px solid var(--cy);pointer-events:none}
+#radial .rb{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;height:36px;min-height:36px;padding:0 12px;border-radius:999px;font:600 12.5px var(--ui);white-space:nowrap;background:var(--glass2);border:1px solid var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.35);animation:rin .14s ease-out}
+@keyframes rin{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@media(max-width:900px){#bTheme,#bMute,#bLog{display:none}}
+@media(max-width:700px){
+ .hb{gap:4px}.hb button,.hb button.txt{width:38px;height:36px;min-height:36px}
+ #bUndo{bottom:calc(var(--bot) + 10px)}
+}
+@media(max-width:370px){.hb button,.hb button.txt{width:34px}}
+html[data-cb="1"]{--gr:#56B4E9;--red:#FF3DD8;--org:#E69F00;--pink:#F0E442}
+html[data-cb="1"][data-mode=day]{--gr:#0072B2;--red:#BE185D;--org:#C2410C;--pink:#A16207}
 /* ---------- optimisation mobile ---------- */
 @media(max-width:700px){
  /* fiche de vol : les actions d'abord, les réglages ensuite */
@@ -409,7 +433,6 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
  .ph{padding:7px 10px 6px 12px}.ph b{font-size:17px}
  .acts button{flex:1 1 45%;height:36px;font-size:12.5px}
  #toasts{max-width:min(300px,40vw)}.toast{font-size:11.5px;padding:5px 9px}
- .rules{display:none}
 }
 [data-mode=day] .big{background:var(--cy);color:#FFFFFF}
 [data-mode=day] .big:hover{background:#0369A1}
@@ -446,6 +469,7 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
   <button id="bSpeed" class="txt" title="Accélérateur de temps (F)" aria-label="Accélérateur de temps">x1</button>
   <button id="bMute" title="Son (M)" aria-label="Couper le son"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13 3.5a6 6 0 0 1 0 9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></button>
   <button id="bLog" title="Journal de bord (J)" aria-label="Journal de bord" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h10M3 12h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button id="bMore" title="Plus d'options" aria-label="Plus d'options" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.6" fill="currentColor"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="13" cy="8" r="1.6" fill="currentColor"/></svg></button>
   <button id="bEnd0" title="Fin de service" aria-label="Fin de service"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v5.6M4.3 4.1a5.3 5.3 0 1 0 7.4 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
  </div>
 </header>
@@ -461,6 +485,7 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
 <aside id="panel" class="glass" hidden aria-label="Instructions au vol">
  <div class="ph" id="pHead">
   <div><b id="pCs">---</b><span class="sub2"><span id="pType"></span> · <span class="xpdr" id="pSq"></span></span></div>
+  <button id="pUndo" class="pundo" hidden title="Annuler la dernière instruction (Ctrl+Z)">↶ Annuler</button>
   <button id="pClose" aria-label="Fermer">×</button>
  </div>
  <div class="pb">
@@ -519,6 +544,14 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
  <div class="lt"><table><thead><tr><th>Vol</th><th>Résultat</th><th class="n">Pts</th><th class="n">Carb.</th><th class="n">TCAS</th></tr></thead><tbody id="logBody"></tbody></table><p class="empty" id="logEmpty">Aucun vol traité pour l'instant.</p></div>
  <div class="lf"><button class="ghost" id="bEnd2">Fin de service</button></div>
 </aside>
+<button id="bUndo" class="glass" hidden title="Annuler la dernière instruction (Ctrl+Z)"><span aria-hidden="true">↶</span> <span id="bUndoT">Annuler</span></button>
+<div id="radial" hidden></div>
+<div id="moreMenu" class="glass" hidden role="menu">
+ <button id="mSound" role="menuitem"></button>
+ <button id="mTheme" role="menuitem"></button>
+ <button id="mLog" role="menuitem">Journal de bord</button>
+ <button id="mSet" role="menuitem">Réglages</button>
+</div>
 <div id="tcas" hidden>TCAS · CONFLIT DE TRAFIC</div>
 <div id="hint" hidden>Touchez un avion pour lui donner des instructions · glissez depuis l'avion pour fixer un cap, ou relâchez sur une balise</div>
 <div id="radio" class="dim"><span class="f" id="rFreq">A/A 120.405</span><span class="who" id="rWho" hidden></span><span class="t" id="rTxt">Fréquence en veille</span></div>
@@ -533,7 +566,15 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
    <button class="mapc" data-ap="LFJL" role="radio"><b>Metz-Nancy-Lorraine</b><span>LFJL · piste 22 · ILS · 3050 m</span></button>
    <button class="mapc" data-ap="LFST" role="radio"><b>Strasbourg-Entzheim</b><span>LFST · piste 23 · ILS · 2400 m</span></button>
   </div>
+  <div class="links"><button id="bRules0">Règles du jeu</button><button id="bSet0">Réglages</button></div>
   <button class="mapc daily" id="bDaily"><b id="dTitle">Défi du jour</b><span id="dDesc"></span></button>
+  <div class="cta"><div class="lvlbox"><div class="seg lvl" role="radiogroup" aria-label="Niveau"><button data-lv="easy" role="radio">Découverte</button><button data-lv="normal" role="radio">Normal</button><button data-lv="expert" role="radio">Expert</button></div><p class="lvd" id="lvDesc"></p></div><button class="big" id="bStart">Prendre le service</button><button id="bTuto">Tutoriel guidé</button><button id="bInstall" hidden>Installer l'application</button><span class="inst" id="iosHint" hidden>Sur iPhone : Partager ▸ « Sur l'écran d'accueil »</span><span class="best" id="bestTxt"></span></div>
+ </div>
+</section>
+
+<section class="ov ov2" id="oRules" hidden>
+ <div class="card" style="max-width:860px">
+  <h2>Règles du jeu</h2>
   <div class="rules">
    <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#22C55E"/></svg>Arrivées « ARR »</h3><p id="ruleArr"></p></div>
    <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#E2E8F0"/></svg>Départs « DEP »</h3><p>Ils attendent au point d'arrêt : touchez-les, puis « <b>Autorisé décollage</b> » (touche <kbd>T</kbd>) quand aucune arrivée n'est à moins de 3 NM et que le départ précédent est parti depuis 20 s. Ensuite ils suivent seuls leur route.</p></div>
@@ -545,7 +586,24 @@ html[data-mode=day]{--bg:#E9EDF2;--bar:#FFFFFF;--glass:rgba(255,255,255,.9);--gl
    <div class="rule"><h3 style="color:#C4B5FD"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="rgba(167,139,250,.45)"/></svg>Orages</h3><p>Une cellule orageuse (CB) dérive lentement sur le radar. Chaque avion dedans subit des turbulences : −2 points par seconde. Contournez-la.</p></div>
    <div class="rule"><h3>Secteur propre ×1.5</h3><p>Trois vols posés ou sortis d'affilée sans alerte TCAS, demi-tour ni mauvaise sortie activent ×1.5 sur tous les points, tant que le secteur reste propre.</p></div>
   </div>
-  <div class="cta"><div class="lvlbox"><div class="seg lvl" role="radiogroup" aria-label="Niveau"><button data-lv="easy" role="radio">Découverte</button><button data-lv="normal" role="radio">Normal</button><button data-lv="expert" role="radio">Expert</button></div><p class="lvd" id="lvDesc"></p></div><button class="big" id="bStart">Prendre le service</button><button id="bTuto">Tutoriel guidé</button><button id="bInstall" hidden>Installer l'application</button><span class="inst" id="iosHint" hidden>Sur iPhone : Partager ▸ « Sur l'écran d'accueil »</span><span class="best" id="bestTxt"></span></div>
+  <div class="cta"><button class="big" id="rlClose">Fermer</button></div>
+ </div>
+</section>
+
+<section class="ov ov2" id="oSet" hidden>
+ <div class="card" style="max-width:540px">
+  <h2>Réglages</h2>
+  <div class="setl">
+   <div class="setr"><span>Taille du texte sur le radar</span><div class="seg" id="sTxt" style="grid-template-columns:repeat(4,1fr)"><button data-v="0.9">Petit</button><button data-v="1">Normal</button><button data-v="1.15">Grand</button><button data-v="1.3">Très grand</button></div></div>
+   <div class="setr"><span>Couleurs</span><div class="seg" id="sCb" style="grid-template-columns:repeat(2,1fr)"><button data-v="0">Standard</button><button data-v="1">Daltonien</button></div></div>
+   <div class="setr"><span>Thème</span><div class="seg" id="sMode" style="grid-template-columns:repeat(2,1fr)"><button data-v="night">Nuit</button><button data-v="day">Jour</button></div></div>
+   <div class="setr"><span>Vibrations</span><div class="seg" id="sVib" style="grid-template-columns:repeat(2,1fr)"><button data-v="1">Oui</button><button data-v="0">Non</button></div></div>
+   <div class="setr"><span>Volume des bips <b id="vFx"></b></span><input type="range" id="sFx" min="0" max="100" step="5"></div>
+   <div class="setr"><span>Volume de la radio <b id="vRx"></b></span><input type="range" id="sRx" min="0" max="100" step="5"></div>
+   <div class="setr"><span>Conseil d'aide en début de partie</span><div class="seg" id="sHint" style="grid-template-columns:repeat(2,1fr)"><button data-v="1">Afficher</button><button data-v="0">Masquer</button></div></div>
+  </div>
+  <p class="lvd">Pendant une partie, l'écran reste allumé et le jeu se met en pause tout seul si vous quittez l'app ou recevez un appel. Astuce : appui long sur un avion pour le menu rapide, Ctrl+Z pour annuler.</p>
+  <div class="cta"><button class="big" id="setClose">Fermer</button></div>
  </div>
 </section>
 
@@ -658,6 +716,9 @@ const apOpen=k=>gradeIdx(career.xp)>=(AP_GRADE[k]||0);
 const lvOpen=k=>gradeIdx(career.xp)>=(LV_GRADE[k]||0);
 function saveCareer(){store.set('atc_career',JSON.stringify(career))}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const SET={txt:1,cb:false,vib:true,fx:1,rx:1,hint:true};
+try{Object.assign(SET,JSON.parse(store.get('atc_set')||'{}'))}catch(e){}
+function saveSet(){store.set('atc_set',JSON.stringify(SET))}
 
 /* ---------- Constantes ---------- */
 const COL={ph:'#22C55E',arr:'#22C55E',dep:'#E2E8F0',out:'#93C5FD',gold:'#F472B6',amber:'#F97316',red:'#EF4444',ink:'#E2E8F0',sel:'#FBBF24',cy:'#38BDF8',ring:'#2D3846',mute:'#7A8B9E',wx:'#C4B5FD'};
@@ -666,6 +727,8 @@ const NIGHTC={...COL},DAYC={ph:'#16A34A',arr:'#16A34A',dep:'#1E293B',out:'#2563E
 const TH_N={bg0:'#181E26',bg1:'#141920',ilsF:'rgba(56,189,248,.16)',ilsL:'rgba(56,189,248,.75)',icp:'rgba(56,189,248,.8)',box:'rgba(17,22,29,.94)',boxL:'#2A3544',capF1:'rgba(56,189,248,.12)',capF0:'rgba(56,189,248,.05)',capS:'rgba(56,189,248,.45)',rt1:'rgba(251,191,36,.45)',rt0:'rgba(122,139,158,.4)',wx:['rgba(167,139,250,.34)','rgba(129,140,248,.2)','rgba(99,102,241,.1)','rgba(99,102,241,0)'],wxA:'rgba(196,181,253,.75)',outl:'rgba(14,18,23,.95)',vig:'239,68,68',meta:'#0F1318'};
 const TH_D={bg0:'#F7F9FB',bg1:'#E4E9EF',ilsF:'rgba(2,132,199,.2)',ilsL:'rgba(2,132,199,.9)',icp:'rgba(2,132,199,.85)',box:'rgba(255,255,255,.97)',boxL:'#C5CEDA',capF1:'rgba(2,132,199,.13)',capF0:'rgba(2,132,199,.05)',capS:'rgba(2,132,199,.5)',rt1:'rgba(217,119,6,.6)',rt0:'rgba(91,107,128,.5)',wx:['rgba(139,92,246,.32)','rgba(99,102,241,.18)','rgba(99,102,241,.08)','rgba(99,102,241,0)'],wxA:'rgba(124,58,237,.85)',outl:'rgba(255,255,255,.95)',vig:'220,38,38',meta:'#FFFFFF'};
 const TH={...TH_N};
+const CBN={ph:'#56B4E9',arr:'#56B4E9',out:'#D8B4FE',gold:'#F0E442',amber:'#E69F00',red:'#FF3DD8',sel:'#FFFFFF'};
+const CBD={ph:'#0072B2',arr:'#0072B2',out:'#7E22CE',gold:'#A16207',amber:'#C2410C',red:'#BE185D',sel:'#000000'};
 const MONO="'JetBrains Mono',ui-monospace,monospace";
 let RWY=230,APP=50,RWY_LEN=2.4;const ILS_LEN=16,CAP_MIN=1.5,CAP_MAX=14,CAP_W=1.5,CAP_HDG=45,CAP_ALT=3000,FUEL_X=1.4,SPAWN_GAP=15,MAX_TRAFFIC=7;
 let UAPP=[0,1],NAPP=[1,0],THR=[0,0],REND=[0,0],IF_D=10,IFP=[0,0],AP=null;
@@ -706,7 +769,7 @@ const GIDS=['N','E','S','W'];
 let FIXES=[];
 
 /* ---------- Vue ---------- */
-let W=0,H=0,DPR=1,HUD_H=50,RAD_H=36,VL=0,SL=0,SR=0,scale=10,cx=0,cy=0,halfW=40,halfH=30;
+let LBL=[];let W=0,H=0,DPR=1,HUD_H=50,RAD_H=36,VL=0,SL=0,SR=0,scale=10,cx=0,cy=0,halfW=40,halfH=30;
 const toS=(x,y)=>[cx+x*scale,cy+y*scale];
 const toW=(sx,sy)=>[(sx-cx)/scale,(sy-cy)/scale];
 function gatePos(id){const u=dirV(GATES[id].b),t=Math.min(u[0]?halfW/Math.abs(u[0]):1e9,u[1]?halfH/Math.abs(u[1]):1e9);return[u[0]*t,u[1]*t]}
@@ -752,9 +815,9 @@ const game={running:false,tuto:false,lastTO:-99,paused:false,over:null,time:0,sc
 let planes=[],floaters=[],ckeys=new Set(),uid=0,lastRadio=null,sweepClock=0,tcasT=0,drag=null,muted=store.get('atc_mute')==='1',hintShown=false;
 
 /* ---------- Audio (Web Audio, synthétique) ---------- */
-let AC=null,master=null;
+let AC=null,master=null,fxBus=null,rxBus=null;
 function ensureAudio(){
- if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.55;master.connect(AC.destination)}catch(e){AC=null}}
+ if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.55;master.connect(AC.destination);fxBus=AC.createGain();fxBus.gain.value=SET.fx;fxBus.connect(master);rxBus=AC.createGain();rxBus.gain.value=SET.rx;rxBus.connect(master)}catch(e){AC=null}}
  if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});
 }
 function tone(f,dur,o={}){
@@ -763,7 +826,7 @@ function tone(f,dur,o={}){
  osc.type=o.type||'sine';osc.frequency.setValueAtTime(f,t);
  if(o.slide)osc.frequency.exponentialRampToValueAtTime(o.slide,t+dur);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- osc.connect(g);g.connect(master);osc.start(t);osc.stop(t+dur+.05);
+ osc.connect(g);g.connect(fxBus||master);osc.start(t);osc.stop(t+dur+.05);
 }
 function noise(dur,vol){
  if(!AC||muted)return;
@@ -771,9 +834,9 @@ function noise(dur,vol){
  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
  s.buffer=buf;f.type='lowpass';f.frequency.value=900;g.gain.value=vol;
- s.connect(f);f.connect(g);g.connect(master);s.start();
+ s.connect(f);f.connect(g);g.connect(fxBus||master);s.start();
 }
-function buzz(pat){try{if(navigator.vibrate)navigator.vibrate(pat)}catch(e){}}
+function buzz(pat){if(!SET.vib)return;try{if(navigator.vibrate)navigator.vibrate(pat)}catch(e){}}
 let sqBuf=null,lastSq=-1;
 function squelch(){
  if(!AC||muted)return;const t=AC.currentTime;if(t-lastSq<.2)return;lastSq=t;
@@ -781,7 +844,7 @@ function squelch(){
   for(let i=0;i<n;i++){const k=i/n;d[i]=(Math.random()*2-1)*(k<.12?1:Math.pow(1-(k-.12)/.88,1.6))}}
  const src=AC.createBufferSource(),hp=AC.createBiquadFilter(),bp=AC.createBiquadFilter(),g=AC.createGain();
  src.buffer=sqBuf;hp.type='highpass';hp.frequency.value=500;bp.type='bandpass';bp.frequency.value=2300;bp.Q.value=.7;g.gain.value=.18;
- src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(master);src.start(t);
+ src.connect(hp);hp.connect(bp);bp.connect(g);g.connect(rxBus||master);src.start(t);
 }
 const SFX={
  select:()=>tone(1320,.05,{vol:.12}),
@@ -857,7 +920,7 @@ function buildBg(){
  const b=bx;b.setTransform(DPR,0,0,DPR,0,0);
  let g=b.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(W,H)/2);
  g.addColorStop(0,TH.bg0);g.addColorStop(1,TH.bg1);b.fillStyle=g;b.fillRect(0,0,W,H);
- const fs=W<600?10:11,F=(w,z)=>`${w} ${z}px ${MONO}`;
+ const fs=(W<600?10:11)*SET.txt,F=(w,z)=>`${w} ${z}px ${MONO}`;
  b.textAlign='center';b.textBaseline='middle';b.lineCap='butt';
  // limite de secteur
  {const[x0,y0]=toS(-halfW,-halfH),[x1,y1]=toS(halfW,halfH);b.strokeStyle=COL.ring;b.lineWidth=1;b.setLineDash([8,5]);b.strokeRect(x0+3.5,y0+3.5,x1-x0-7,y1-y0-7);b.setLineDash([])}
@@ -1346,7 +1409,7 @@ function drawVector(now,fs){
 function render(now){
  ctx.setTransform(DPR,0,0,DPR,0,0);
  ctx.globalAlpha=1;ctx.drawImage(bg,0,0,W,H);
- const sel=game.sel,fs=W<600?10.5:12,sweep=(sweepClock*90)%360;
+ const sel=game.sel,fs=(W<600?10.5:12)*SET.txt,sweep=(sweepClock*90)%360;
  // aides de l'avion sélectionné
  if(sel&&sel.state==='fly'){
   ctx.save();
@@ -1390,7 +1453,9 @@ function render(now){
  // avions
  ctx.font=`${fs}px 'JetBrains Mono',ui-monospace,monospace`;ctx.textBaseline='top';ctx.textAlign='left';
  const lh=fs+2;
- for(const p of planes)drawPlane(p,now,sweep,fs);
+ LBL=[];for(const q of planes){const[a,b]=toS(q.x,q.y);LBL.push([a-10,b-10,20,20,q])}
+ const ord=sel&&planes.includes(sel)?[sel,...planes.filter(q=>q!==sel)]:planes;
+ for(const p of ord)drawPlane(p,now,sweep,fs);
  // prédictions + outil de vecteur
  drawPredictions(now);
  if(drag&&drag.moved&&drag.p&&!drag.p.dead&&drag.p.state==='fly')drawVector(now,fs);
@@ -1422,8 +1487,11 @@ function drawPlane(p,now,sweep,fs){
   ctx.fillStyle=isSel?COL.sel:COL.dep;ctx.globalAlpha=isSel?1:.7;ctx.fill(PLANE_PATH);ctx.restore();ctx.globalAlpha=1;
   if(isSel){ctx.strokeStyle=COL.sel;ctx.lineWidth=1.2;ctx.strokeRect(sx-9,sy-9,18,18)}
   const t=p.cs+' SOL '+mmss(p.wait);ctx.font=`600 ${fs-1}px ${MONO}`;const w=ctx.measureText(t).width;
-  ctx.fillStyle=isSel?COL.sel:p.wait>90?COL.amber:COL.mute;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(t,sx+11,sy);
-  p._lb=[sx+9,sy-8,w+6,16];return;
+  let ty=sy;const hit=y=>LBL.some(r=>r[4]!==p&&r[2]>30&&sx+9<r[0]+r[2]&&sx+15+w>r[0]&&y-8<r[1]+r[3]&&y+8>r[1]);
+  for(let i=0;i<6&&hit(ty);i++)ty+=16;
+  if(ty!==sy){ctx.strokeStyle=COL.mute;ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(sx+6,sy+3);ctx.lineTo(sx+10,ty);ctx.stroke();ctx.globalAlpha=1}
+  ctx.fillStyle=isSel?COL.sel:p.wait>90?COL.amber:COL.mute;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText(t,sx+11,ty);
+  p._lb=[sx+9,ty-8,w+6,16];LBL.push([sx+9,ty-8,w+6,16,p]);return;
  }
  if(p.inCb&&!game.paused){sx+=jit(1.6);sy+=jit(1.6)}
  const base=p.mission==='ARR'?COL.arr:p.kind==='DEP'?COL.dep:COL.out;
@@ -1459,11 +1527,19 @@ function drawPlane(p,now,sweep,fs){
  ctx.font=f1;const w1=ctx.measureText(p.cs).width;ctx.font=fb;const wb=ctx.measureText(badge).width;
  ctx.font=f2;const w2=ctx.measureText(l2).width;ctx.font=f3;const w3=ctx.measureText(l3).width;
  const w=Math.max(w1+6+wb,w2,w3),h=lh*3-2;
- let lx=sx+14,ly=sy-14-h;
- if(lx+w>W-SR+4)lx=sx-14-w;
- if(lx<VL+SL-4)lx=sx+14;
- if(ly<HUD_H+4)ly=sy+14;
- if(ly+h>H-RAD_H-4)ly=H-RAD_H-4-h;
+ // position de l'étiquette : on essaie 6 emplacements et on garde celui qui chevauche le moins
+ const bnd=[VL+SL-4,HUD_H+4,W-SR+4,H-RAD_H-4];
+ const cand=[[sx+14,sy-14-h],[sx-14-w,sy-14-h],[sx+14,sy+14],[sx-14-w,sy+14],[sx+20,sy-h/2],[sx-20-w,sy-h/2]];
+ let bi=0,bs=1e18;
+ cand.forEach(([x,y],i)=>{
+  let sc=(Math.max(0,bnd[0]-x)+Math.max(0,x+w-bnd[2]))*h*4+(Math.max(0,bnd[1]-y)+Math.max(0,y+h-bnd[3]))*w*4+i*3;
+  for(const r of LBL){if(r[4]===p)continue;const ox=Math.min(x+w,r[0]+r[2])-Math.max(x,r[0]),oy=Math.min(y+h,r[1]+r[3])-Math.max(y,r[1]);if(ox>0&&oy>0)sc+=ox*oy}
+  if(i===p._lc)sc-=80;
+  if(sc<bs){bs=sc;bi=i}
+ });
+ p._lc=bi;let[lx,ly]=cand[bi];
+ lx=clamp(lx,bnd[0],bnd[2]-w);ly=clamp(ly,bnd[1],bnd[3]-h);
+ LBL.push([lx-2,ly-2,w+4,h+4,p]);
  // ligne de rappel
  ctx.strokeStyle=lc;ctx.globalAlpha=.55;ctx.lineWidth=1;ctx.beginPath();
  const ax=lx<sx?lx+w+2:lx-2,ay=ly<sy?ly+h:ly;ctx.moveTo(sx+(ax>sx?5:-5),sy+(ay>sy?5:-5));ctx.lineTo(ax,ay);ctx.stroke();
@@ -1484,9 +1560,11 @@ const setC=(e,c,on)=>{const k='_c'+c;if(e[k]!==on){e[k]=on;e.classList.toggle(c,
 const setH=(e,on)=>{if(e._h!==on){e._h=on;e.hidden=on}};
 function show(id,on){$(id).hidden=!on}
 function toast(msg,kind='ok'){
- const box=$('toasts'),d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;box.appendChild(d);
+ const box=$('toasts');
+ for(const t of box.children)if(t._m===msg){t._n=(t._n||1)+1;t.textContent=msg+'  ×'+t._n;clearTimeout(t._t);t._t=setTimeout(()=>t.remove(),3800);box.appendChild(t);return}
+ const d=document.createElement('div');d.className='toast '+kind;d.textContent=msg;d._m=msg;box.appendChild(d);
  while(box.children.length>(W<700||H<=500?2:4))box.firstChild.remove();
- setTimeout(()=>d.remove(),3800);
+ d._t=setTimeout(()=>d.remove(),3800);
 }
 function select(p){
  if(game.sel===p)return;
@@ -1494,6 +1572,7 @@ function select(p){
  if(p){SFX.select();if(!hintShown){hintShown=true;el.hint.hidden=true}updatePanel()}
 }
 function updateHud(){
+ undoUI();
  setT(el.hScore,String(game.score));setT(el.hLand,String(game.landed));setT(el.hExit,String(game.exited));setT(el.hMiss,String(game.missed));
  setT(el.hTraf,String(planes.length));setT(el.hTime,game.daily&&!rp?mmss(Math.max(0,DAILY_T-game.time)):mmss(game.time));
  const sk=Math.min(game.streak,3);setT(el.hMult,sk>=3?'×1.5':sk?'●'.repeat(sk)+'○'.repeat(3-sk):'');setC(el.hMult,'on',sk>=3);
@@ -1546,17 +1625,39 @@ function updatePanel(){
  }
 }
 const deaf=p=>p.nordo>game.time;
-function cmd(fn){const p=game.sel;if(!p||p.state!=='fly'||game.over)return;if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}fn(p);SFX.ack();updatePanel()}
+const UNDO_K=['tHdg','turnDir','tAlt','tKt','auto','direct','hold','cleared'];
+let undo=null,undoTm=0;
+function pushUndo(p){
+ if(!p||game.tuto||game.over)return;const now=performance.now();
+ if(undo&&undo.p===p&&now-undo.rt<2500){undo.rt=now}else undo={p,rt:now,s:Object.fromEntries(UNDO_K.map(k=>[k,p[k]]))};
+ clearTimeout(undoTm);undoTm=setTimeout(()=>{undo=null;undoUI()},20000);undoUI();
+}
+function undoUI(){
+ const ok=!!(undo&&planes.includes(undo.p)&&!undo.p.dead&&undo.p.state==='fly'&&!game.over&&game.running);
+ $('bUndo').hidden=!ok||(!el.panel.hidden&&W<=700);if(ok)$('bUndoT').textContent='Annuler · '+undo.p.cs;
+ $('pUndo').hidden=!(ok&&game.sel===undo.p);
+}
+function doUndo(){
+ const u=undo;undo=null;clearTimeout(undoTm);undoUI();
+ if(!u||u.p.dead||u.p.state!=='fly'||game.over)return;const p=u.p;
+ if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}
+ const ch=k=>p[k]!==u.s[k],nav=['tHdg','turnDir','auto','direct','hold'].some(ch),alt=ch('tAlt'),spd=ch('tKt'),ils=ch('cleared');
+ Object.assign(p,u.s);
+ if(nav){if(p.hold)radio(p,'nav','attente sur place, virages à droite');else if(p.direct)radio(p,'nav','direct '+fixName(p.direct));else if(p.auto&&p.mission!=='ARR')radio(p,'nav','route directe '+GATES[p.mission].name);else sayHeading(p)}
+ if(alt)sayAlt(p);if(spd)sayKt(p);if(ils)radio(p,'ils',p.cleared?'autorisé '+AP.app:"annulez l'autorisation d'approche");
+ SFX.ack();toast(`${p.cs} : instruction annulée`,'arr');updatePanel();
+}
+function cmd(fn,p0){const p=p0||game.sel;if(!p||p.state!=='fly'||game.over)return;if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}pushUndo(p);fn(p);SFX.ack();updatePanel()}
 const doHdg=(p,h,dir)=>{setHeading(p,h,dir);sayHeading(p)};
 hBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{const d=+b.dataset.h;doHdg(p,Math.round((p.tHdg+d)/5)*5,Math.sign(d))})));
 aBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setAlt(p,p.tAlt+ +b.dataset.a);sayAlt(p)})));
 segBtns.forEach((b,i)=>b.addEventListener('click',()=>cmd(p=>{setSpeed(p,i);sayKt(p)})));
 kBtns.forEach(b=>b.addEventListener('click',()=>cmd(p=>{setKt(p,p.tKt+ +b.dataset.k);sayKt(p)})));
-el.sSpd.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sSpd._v=null;updatePanel();return}if(p&&p.state==='fly'){setKt(p,+el.sSpd.value);sayKt(p);el.sSpd._v=el.sSpd.value;updatePanel()}});
+el.sSpd.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sSpd._v=null;updatePanel();return}if(p&&p.state==='fly'){pushUndo(p);setKt(p,+el.sSpd.value);sayKt(p);el.sSpd._v=el.sSpd.value;updatePanel()}});
 el.sSpd.addEventListener('change',()=>SFX.ack());
-el.sHdg.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sHdg._v=null;updatePanel();return}if(p&&p.state==='fly'){doHdg(p,+el.sHdg.value,0);el.sHdg._v=el.sHdg.value;updatePanel()}});
+el.sHdg.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sHdg._v=null;updatePanel();return}if(p&&p.state==='fly'){pushUndo(p);doHdg(p,+el.sHdg.value,0);el.sHdg._v=el.sHdg.value;updatePanel()}});
 el.sHdg.addEventListener('change',()=>SFX.ack());
-el.sAlt.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sAlt._v=null;updatePanel();return}if(p&&p.state==='fly'){setAlt(p,+el.sAlt.value);sayAlt(p);el.sAlt._v=el.sAlt.value;updatePanel()}});
+el.sAlt.addEventListener('input',()=>{const p=game.sel;if(p&&p.state==='fly'&&deaf(p)){el.sAlt._v=null;updatePanel();return}if(p&&p.state==='fly'){pushUndo(p);setAlt(p,+el.sAlt.value);sayAlt(p);el.sAlt._v=el.sAlt.value;updatePanel()}});
 el.sAlt.addEventListener('change',()=>SFX.ack());
 el.bDirect.addEventListener('click',()=>cmd(p=>{if(p.mission==='ARR')setDirect(p,'IF');else setRoute(p)}));
 el.bHold.addEventListener('click',()=>cmd(toggleHold));
@@ -1607,7 +1708,8 @@ function setAirport(k,temp){
 let mode=store.get('atc_mode')==='day'?'day':'night';
 function setMode(m){
  mode=m;store.set('atc_mode',m);document.documentElement.dataset.mode=m;
- Object.assign(COL,m==='day'?DAYC:NIGHTC);Object.assign(TH,m==='day'?TH_D:TH_N);
+ Object.assign(COL,m==='day'?DAYC:NIGHTC);if(SET.cb)Object.assign(COL,m==='day'?CBD:CBN);Object.assign(TH,m==='day'?TH_D:TH_N);
+ document.documentElement.dataset.cb=SET.cb?'1':'0';
  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TH.meta;
  const b=$('bTheme');b.innerHTML=m==='day'?'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z" fill="currentColor"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';b.setAttribute('aria-label',m==='day'?'Passer en mode nuit':'Passer en mode jour');
  $('bTheme2').textContent=m==='day'?'Mode nuit':'Mode jour';
@@ -1687,6 +1789,27 @@ function setSide(collapsed){sideCollapsed=collapsed;store.set('atc_side',collaps
 $('sCol').addEventListener('click',()=>setSide(true));
 $('sOpen').addEventListener('click',()=>setSide(false));
 
+/* ---------- Menu circulaire (appui long ou clic droit) ---------- */
+let radialP=null;
+function openRadial(p){
+ if(!p||p.dead||p.state!=='fly'||game.over)return;
+ radialP=p;const box=$('radial'),[px,py]=toS(p.x,p.y);
+ const it=[];
+ if(p.mission==='ARR'){it.push([p.cleared?'Annuler appr.':'Autorisé '+AP.app.split(' ')[0],q=>toggleIls(q)]);it.push(['Direct '+AP.ifName,q=>setDirect(q,'IF')])}
+ else it.push(['Route '+GATES[p.mission].name,q=>setRoute(q)]);
+ it.push([p.hold?'Quitter attente':'Attente',q=>toggleHold(q)]);
+ it.push(['+1000 ft',q=>{setAlt(q,q.tAlt+1000);sayAlt(q)}]);
+ it.push(['−1000 ft',q=>{setAlt(q,q.tAlt-1000);sayAlt(q)}]);
+ it.push(['Fiche',null]);
+ const R0=70,cxr=clamp(px,VL+SL+R0+44,W-SR-R0-44),cyr=clamp(py,HUD_H+R0+22,H-RAD_H-R0-22);
+ box.innerHTML=`<div class="rc" style="left:${cxr}px;top:${cyr}px">${esc(p.cs)}</div>`+it.map(([t],i)=>{const a=-Math.PI/2+i*2*Math.PI/it.length;return`<button class="rb" data-i="${i}" style="left:${(cxr+Math.cos(a)*R0).toFixed(1)}px;top:${(cyr+Math.sin(a)*R0).toFixed(1)}px">${esc(t)}</button>`}).join('');
+ box.querySelectorAll('.rb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const f=it[+b.dataset.i][1],q=radialP;closeRadial();if(!q)return;if(f)cmd(f,q);else select(q)}));
+ box.hidden=false;SFX.select();if(!hintShown){hintShown=true;el.hint.hidden=true}
+}
+function closeRadial(){radialP=null;const b=$('radial');b.hidden=true;b.innerHTML=''}
+document.addEventListener('pointerdown',e=>{if(!$('radial').hidden&&!e.target.closest('#radial'))closeRadial()},true);
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!game.running||game.paused||game.over||rp)return;const p=pickAt(e.clientX,e.clientY,false);if(p&&p.state==='fly')openRadial(p)});
+
 /* pointeur : sélection + glisser pour un cap */
 function pickAt(x,y,touch){
  let best=null,bd=touch?30:20;
@@ -1715,6 +1838,7 @@ cv.addEventListener('pointerdown',e=>{
  if(!p){pan={x0:e.clientX,y0:e.clientY,px:panX,py:panY,moved:false,id:e.pointerId};return}
  // appui sur un avion : rien ne s'ouvre encore, on attend de savoir si c'est un clic ou un glissement
  drag={p,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:false,touch,snap:null,id:e.pointerId};
+ if(p.state==='fly'){const d0=drag;d0.lp=setTimeout(()=>{if(drag===d0&&!d0.moved&&!p.dead&&p.state==='fly'&&!game.paused){drag=null;document.body.classList.remove('dragging');openRadial(p);buzz(15)}},480)}
 });
 cv.addEventListener('pointermove',e=>{
  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1733,7 +1857,7 @@ cv.addEventListener('pointermove',e=>{
   if(e.pointerId!==drag.id)return;
   drag.x=e.clientX;drag.y=e.clientY;
   if(!drag.moved&&Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>DRAG_PX&&drag.p.state==='fly'){
-   drag.moved=true;document.body.classList.add('dragging');
+   drag.moved=true;clearTimeout(drag.lp);document.body.classList.add('dragging');
   }
   if(drag.moved){const sn=vecInfo(drag).snap;if(sn&&sn!==drag.snap)SFX.snap();drag.snap=sn}
  }
@@ -1741,12 +1865,13 @@ cv.addEventListener('pointermove',e=>{
 });
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!game.running||game.over)return;zoomAt(e.clientX,e.clientY,Z*Math.exp(-e.deltaY*.0015))},{passive:false});
 function endDrag(apply){
- const d=drag;drag=null;document.body.classList.remove('dragging');
+ const d=drag;drag=null;document.body.classList.remove('dragging');if(d)clearTimeout(d.lp);
  if(!d||!apply||d.p.dead||game.over)return;
  if(!d.moved){select(d.p);return}                       // clic simple : sélection + panneau
  if(d.p.state!=='fly')return;
  if(deaf(d.p)){toast(`${d.p.cs} ne répond pas (sans radio)`,'warn');return}
  const info=vecInfo(d);                                   // glissement : cap appliqué, panneau non ouvert
+ pushUndo(d.p);
  if(info.fix)setDirect(d.p,info.fix);else doHdg(d.p,info.h,0);
  d.p.predUntil=performance.now()+6000;
  if(!hintShown){hintShown=true;el.hint.hidden=true}
@@ -1778,7 +1903,9 @@ window.addEventListener('keydown',e=>{
  if(k==='m'||k==='M'){setMute(!muted);return}
  if(k==='n'||k==='N'){setMode(mode==='day'?'night':'day');return}
  if(k==='f'||k==='F'){toggleSpeed();return}
- if(k==='Escape'){if(logOpen)setLog(false);else select(null);return}
+ if((e.ctrlKey||e.metaKey)&&(k==='z'||k==='Z')){e.preventDefault();doUndo();return}
+ if(k==='u'||k==='U'){doUndo();return}
+ if(k==='Escape'){if(!$('radial').hidden){closeRadial();return}if(logOpen)setLog(false);else select(null);return}
  if(k==='j'||k==='J'){setLog(!logOpen);return}
  if(k==='Tab'){e.preventDefault();if(!planes.length)return;const s=planes.slice().sort((a,b)=>a.id-b.id),i=s.indexOf(game.sel);select(s[(i+(e.shiftKey?-1:1)+s.length)%s.length]);return}
  const p=game.sel;if(!p)return;
@@ -1795,7 +1922,7 @@ window.addEventListener('keydown',e=>{
 });
 
 /* boutons HUD */
-function setPause(v){
+function setPause(v){closeRadial();
  if(!game.running||game.over)return;
  game.paused=v;show('oPause',v);setPauseIcon(v);
  if(v&&drag)endDrag(false);
@@ -1806,7 +1933,39 @@ $('bSpeed').addEventListener('click',toggleSpeed);
 $('bMute').addEventListener('click',()=>{ensureAudio();setMute(!muted)});
 $('bResume').addEventListener('click',()=>setPause(false));
 let helpMode=false;
-$('bRules').addEventListener('click',()=>{helpMode=true;show('oPause',false);$('bStart').textContent='Retour';show('oStart',true)});
+$('bRules').addEventListener('click',()=>show('oRules',true));
+$('bRules0').addEventListener('click',()=>show('oRules',true));
+$('rlClose').addEventListener('click',()=>show('oRules',false));
+/* ---------- Réglages ---------- */
+function setUI(){
+ const seg=(id,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+ seg('sTxt',SET.txt);seg('sCb',SET.cb?1:0);seg('sMode',mode);seg('sVib',SET.vib?1:0);seg('sHint',SET.hint?1:0);
+ $('sFx').value=Math.round(SET.fx*100);$('sRx').value=Math.round(SET.rx*100);$('vFx').textContent=Math.round(SET.fx*100)+' %';$('vRx').textContent=Math.round(SET.rx*100)+' %';
+}
+function openSet(){setUI();show('oSet',true)}
+$('bSet0').addEventListener('click',openSet);$('setClose').addEventListener('click',()=>show('oSet',false));
+const segH=(id,f)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{f(b.dataset.v);saveSet();setUI()}));
+segH('sTxt',v=>{SET.txt=+v;if(W)buildBg()});
+segH('sCb',v=>{SET.cb=v==='1';setMode(mode)});
+segH('sMode',v=>setMode(v));
+segH('sVib',v=>{SET.vib=v==='1';if(SET.vib)buzz(30)});
+segH('sHint',v=>{SET.hint=v==='1';if(!SET.hint)el.hint.hidden=true});
+$('sFx').addEventListener('input',()=>{SET.fx=+$('sFx').value/100;if(fxBus)fxBus.gain.value=SET.fx;saveSet();setUI()});
+$('sFx').addEventListener('change',()=>{ensureAudio();SFX.land()});
+$('sRx').addEventListener('input',()=>{SET.rx=+$('sRx').value/100;if(rxBus)rxBus.gain.value=SET.rx;saveSet();setUI()});
+$('sRx').addEventListener('change',()=>{ensureAudio();lastSq=-1;squelch()});
+/* ---------- Menu ⋯ ---------- */
+function moreOpen(v){
+ $('moreMenu').hidden=!v;$('bMore').setAttribute('aria-expanded',String(v));$('bMore').classList.toggle('on',v);
+ if(v){$('mSound').textContent=muted?'Activer le son':'Couper le son';$('mTheme').textContent=mode==='day'?'Mode nuit':'Mode jour';$('mLog').textContent=logOpen?'Fermer le journal':'Journal de bord'}
+}
+$('bMore').addEventListener('click',e=>{e.stopPropagation();moreOpen($('moreMenu').hidden)});
+document.addEventListener('pointerdown',e=>{if(!$('moreMenu').hidden&&!e.target.closest('#moreMenu,#bMore'))moreOpen(false)},true);
+$('mSound').addEventListener('click',()=>{moreOpen(false);$('bMute').click()});
+$('mTheme').addEventListener('click',()=>{moreOpen(false);$('bTheme').click()});
+$('mLog').addEventListener('click',()=>{moreOpen(false);$('bLog').click()});
+$('mSet').addEventListener('click',()=>{moreOpen(false);openSet()});
+$('bUndo').addEventListener('click',doUndo);$('pUndo').addEventListener('click',doUndo);
 $('bStart').addEventListener('click',()=>{ensureAudio();if(helpMode){helpMode=false;show('oStart',false);$('bStart').textContent='Prendre le service';show('oPause',true)}else startGame()});
 /* journal de bord */
 let logOpen=false;
@@ -1839,6 +1998,7 @@ function toMenu(){tu=null;game.daily=null;RNG=Math.random;if(AP.code!==apUser)se
  document.body.classList.remove('tuto');$('coach').hidden=true;['oOver','oPause','oShare'].forEach(i=>show(i,false));$('toasts').innerHTML='';showStart()}
 $('bMenu').addEventListener('click',toMenu);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&game.running&&!game.over&&!game.paused)setPause(true)});
+addEventListener('pagehide',()=>{if(game.running&&!game.over&&!game.paused)setPause(true)});
 
 function setLevelUI(){
  document.querySelectorAll('[data-lv]').forEach(b=>{const on=b.dataset.lv===lvKey;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on))});
@@ -1862,7 +2022,7 @@ function startGame(tuto,daily){
  planes=[];floaters=[];ckeys=new Set();drag=null;game.sel=null;el.panel.hidden=true;lastRadio=null;
  $('toasts').innerHTML='';show('oStart',false);show('oOver',false);show('oPause',false);
  setPauseIcon(false);
- if(!hintShown)el.hint.hidden=false;
+ if(!hintShown&&SET.hint)el.hint.hidden=false;
  if(tuto)startTuto();else if(daily)toast(`Défi du jour · ${AP.code} · ${DAILY_T/60} minutes, même trafic pour tous`,'arr');else toast(`Service ouvert · ${AP.code} piste ${AP.num} en service · ${LV.n}`,'arr');
 }
 
