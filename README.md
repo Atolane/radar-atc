@@ -97,6 +97,20 @@ Astuce : en glissant le vecteur de cap, un cap d'interception à 30° de l'axe s
 
 Chaque ordre s'affiche en phraséologie dans le bandeau radio en bas de l'écran, par exemple : *« AFR123, tournez à gauche cap 199, descendez 3000 ft, autorisé ILS 23 »*. Une seconde plus tard, le pilote collationne avec son indicatif (*« Gauche cap 199, descend 3000 ft, autorisé ILS 23, AFR123 »*), avec un bruit de squelch radio.
 
+## Événements et réalisme
+
+Ces événements arrivent **au hasard** : certaines parties en ont, d'autres non (plus souvent en Expert, rarement en Découverte, jamais dans le tutoriel).
+
+- **Changement de piste avec le vent** : le METAR annonce une bascule du vent et, une minute plus tard, la piste s'inverse (23 → 05, 22 → 04) avec une approche RNP. Les avions déjà établis en finale ont le temps de se poser, les autorisations d'approche sont annulées et les STAR recalculées : à vous de reséquencer.
+- **Zone militaire (TSA)** : elle est annoncée 40 secondes avant son activation, puis reste active 2 à 3 minutes, du sol jusqu'à 5000, 6000 ou 7000 ft. Faites-la contourner ou survoler : chaque avion dedans coûte 3 points par seconde.
+- **Turbulence de sillage** : derrière un gros porteur (B744, B748, B77L, MD11, A306, B763, marqués « H »), le suivant en finale doit rester à 5 NM (4 NM s'il est lui-même gros porteur), sinon 2 points par seconde. Au décollage, attendez 60 secondes derrière un gros porteur.
+- **Arrivées par STAR** : environ 7 arrivées sur 10 entrent sur une route (par exemple DIK1A : DIK → MTZ → IF) et descendent seules vers 5000 ft. À vous de les espacer, de les faire descendre et d'autoriser l'approche. Un cap ou une attente leur fait quitter la STAR.
+- **Remise de gaz** : bouton dans la fiche d'un avion établi en finale, ou appui long sur lui.
+
+## Scénarios
+
+Quatre situations avec un objectif et un temps limité, sur l'aérodrome choisi : **Rush du matin** (10 posés en 10 min), **Brouillard** (approches seulement, 4 NM en finale, 8 posés en 8 min), **Panne radar partielle** (un quart de l'écran sans étiquettes, 8 min sans TCAS), **Journée agitée** (vent et zone militaire garantis, 800 points en 10 min). Les scénarios réussis sont cochés.
+
 ## Confort et réglages
 
 - **Appui long sur un avion** (ou clic droit) : menu rapide en cercle autour de l'avion (approche, direct, attente, ±1000 ft, fiche).
