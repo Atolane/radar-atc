@@ -567,7 +567,7 @@ html[data-cb="1"][data-mode=day] .fr.arr .ms,html[data-cb="1"][data-mode=day] .t
   <p class="sub" id="startSub"></p>
   <button class="career" id="bCareer"><span class="gr" id="cGrade">AS1</span><span class="cinfo"><b id="cName"></b><i class="bar"><i id="cBar"></i></i><small id="cNext"></small></span><span class="cbtn" id="cBadgeN">Carrière</span></button>
   <div class="maps" role="radiogroup" aria-label="Aérodrome">
-   <button class="mapc" data-ap="LFJY" role="radio"><b>Chambley</b><span>LFJY · piste 23 · RNP · 2100 m</span></button>
+   <button class="mapc" data-ap="LFJY" role="radio"><b>Chambley</b><span>LFJY · piste 23L · RNP A · 2095 m</span></button>
    <button class="mapc" data-ap="LFJL" role="radio"><b>Metz-Nancy-Lorraine</b><span>LFJL · piste 22 · ILS · 3050 m</span></button>
    <button class="mapc" data-ap="LFST" role="radio"><b>Strasbourg-Entzheim</b><span>LFST · piste 23 · ILS · 2400 m</span></button>
   </div>
@@ -748,12 +748,14 @@ let RWY=230,APP=50,RWY_LEN=2.4;const ILS_LEN=16,CAP_MIN=1.5,CAP_MAX=14,CAP_W=1.5
 let UAPP=[0,1],NAPP=[1,0],THR=[0,0],REND=[0,0],IF_D=10,IFP=[0,0],AP=null;
 /* Données réelles (AIP France) : orientation vraie de la piste, longueur, points d'approche et points de report */
 const AIRPORTS={
- LFJY:{code:'LFJY',name:'Chambley',full:'Chambley-Bussières',rwy:230,num:'23',opp:'05',lenM:2100,app:'RNP 23',kind:'RNP',freq:'A/A 120.405',unit:'Chambley',
+ LFJY:{code:'LFJY',name:'Chambley',full:'Chambley-Bussières',rwy:230,num:'23L',opp:'05R',lenM:2095,app:'RNP A 23',kind:'RNP',freq:'A/A 120.405',unit:'Chambley',norev:true,
   metar:'LFJY 23008KT 9999 FEW035 Q1013',ifD:9.3,ifName:'IJY23',fafD:5.3,fafName:'FJY23',lat:[49,1,32],lon:[5,52,34],
-  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['JY400',[49,12,55.1],[5,40,24.2]],['LFJL',[48,58,42],[6,14,48]]],
-  gates:{N:{name:'DIK',b:11},E:{name:'PHALO',b:106},S:{name:'EPL',b:168},W:{name:'MMD',b:272}},
+  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['JY400',[49,12,55.1],[5,40,24.2]],['JY402',[49,12,24.8],[5,49,57.6]],['JY404',[49,11,48.8],[6,3,2]]],
+  gates:{N:{name:'DIK',b:20},E:{name:'PHALO',b:107},S:{name:'EPL',b:162},W:{name:'MMD',b:308}},
+  starLbl:'Transition',star:{N:['JY400',['JY400','JY402','JY404']],W:['JY400',['JY400','JY402','JY404']],E:['MTZ',['MTZ','JY404']]},
+  mil:[{name:'R 45 N3',x:-18,y:-21,w:24,h:4,bot:1700,top:3600}],
   poly:[[-.62,-1],[.3,-1],[.8,-.72],[1,-.1],[1,.62],[.55,1],[-.45,1],[-1,.55],[-1,-.45]],
-  nbr:[[350,'LUXEMBOURG'],[80,'LORRAINE APP'],[180,'NANCY-OCHEY'],[270,'REIMS ACC']],
+  nbr:[[0,'TMA 3 LORRAINE'],[80,'TMA 1 LORRAINE'],[170,'CTR OCHEY'],[265,'TMA ETAIN']],
   afs:[['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]]]},
  LFJL:{code:'LFJL',name:'Metz-Nancy',full:'Metz-Nancy-Lorraine',rwy:219,num:'22',opp:'04',lenM:3050,app:'ILS 22',kind:'ILS',freq:'APP 119.125',unit:'Lorraine Approche',
   metar:'LFJL 22010KT 9999 SCT030 Q1013',ifD:10.6,ifName:'FAP 22',fafD:0,fafName:'',lat:[48,58,42],lon:[6,14,48],
@@ -1141,9 +1143,9 @@ function spawnGate(kind){
   const hdg=n360(brg(px,py,0,0)+rand(-22,22));
   const p=makePlane({cs,type,x:px,y:py,hdg,tHdg:hdg,alt,tAlt:alt,mission,kind,fuel,entry:gid});
   p.rad={nav:`identifié radar, ${kind==='ARR'?'prévoyez '+AP.app:'transit vers '+GATES[mission].name}`};p.radT=game.time;
-  if(kind==='ARR'&&!game.tuto&&RNG()<.7){
+  if(kind==='ARR'&&!game.tuto&&RNG()<.7&&(!AP.star||AP.star[gid])){
    p.star=starFor(gid);p.direct=p.star[0];if(alt>5000)p.tAlt=5000;
-   p.rad={nav:`identifié radar, STAR ${starName(gid)}, prévoyez ${AP.app}`};if(alt>5000)p.rad.alt='descendez 5000 ft';
+   p.rad={nav:`identifié radar, ${(AP.starLbl||'STAR').toLowerCase()} ${starName(gid)}, prévoyez ${AP.app}`};if(alt>5000)p.rad.alt='descendez 5000 ft';
   }
   if(kind==='ARR'&&game.time>30&&!planes.some(q=>q.prio)&&RNG()<LV.emg){
    const est=(Math.hypot(px-IFP[0],py-IFP[1])+IF_D)/(T.v*.8),pt=pick1(['MAYDAY','VIP','PANNE','MÉDICAL']);
@@ -1165,7 +1167,7 @@ function starFor(gid){
  return best?[best.n,'IF']:['IF'];
 }
 const starName=gid=>AP.star&&AP.star[gid]?AP.star[gid][0]:GATES[gid].name+(AP.rev?'1B':'1A');
-const routeName=p=>p.sidN?'SID '+p.sidN:'STAR '+starName(p.entry);
+const routeName=p=>p.sidN?'SID '+p.sidN:(AP.starLbl||'STAR')+' '+starName(p.entry);
 const EMG={MAYDAY:["MAYDAY MAYDAY · {cs} carburant bas, priorité à l'atterrissage",'bad'],VIP:["{cs} vol VIP · priorité à l'atterrissage",'warn'],
  PANNE:['MAYDAY · {cs} panne moteur, 180 kt maximum, priorité','bad'],'MÉDICAL':["PAN PAN · {cs} passager malade, priorité à l'atterrissage",'warn']};
 function spawn(){
@@ -1310,6 +1312,7 @@ function spawnMil(){
 const fAlt=a=>a>5000?'FL'+String(Math.round(a/100)).padStart(3,'0'):a+' ft',milLim=m=>`${m.bot?fAlt(m.bot):'SOL'} – ${fAlt(m.top)}`;
 function inMil(p){const m=game.mil;return!!(m&&game.time>=m.on&&p.state==='fly'&&p.alt<=m.top+50&&p.alt>=(m.bot||0)-50&&p.x>m.x&&p.x<m.x+m.w&&p.y>m.y&&p.y<m.y+m.h)}
 function windEvents(){
+ if(AP.norev)return;
  const B=AIRPORTS[AP.code];
  if(!game.windPh&&game.time>=game.windT){
   game.windPh=1;game.windSw=game.time+60;if(!hintShown){hintShown=true;el.hint.hidden=true}const nr=AP.rev?B.rwy:n360(B.rwy+180),nd=n360(nr+randi(-2,2)*10);

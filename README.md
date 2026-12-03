@@ -117,6 +117,15 @@ D'après les cartes SIA (SID RWY 22, STAR RWY ALL, RNP RWY 04) :
 - **Zone réglementée R 97** (3800 ft – FL065) au sud-est, près de MONCE, qui peut s'activer en cours de partie.
 - **Secteurs voisins** : TMA Luxembourg, Sarre, Strasbourg, Nancy et Étain.
 
+## Données réelles de Chambley (cartes SIA)
+
+D'après la carte RNP A RWY 23 et la VAC :
+- **Piste 23L** (2095 m), approche **RNP A 23** : IF IJY23 (9,3 NM), FAF FJY23 (5,3 NM).
+- **Transitions** vers l'approche : par l'IAF JY400 (JY400 → JY402 → JY404 → IJY23) pour les arrivées du nord et de l'ouest, par l'IAF MTZ (MTZ → JY404 → IJY23) pour celles de l'est.
+- **Pas de changement de piste** à Chambley : il n'existe pas d'approche aux instruments en 05, le QFU 228° est préférentiel.
+- **Zone R 45 N3** au nord (environ 1700 à 3600 ft, soit 800 à 2700 ft sol), qui peut s'activer.
+- **Secteurs voisins** : TMA Lorraine, TMA Étain, CTR Ochey.
+
 ## Trafic des alentours (comme Aurora)
 
 La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygone au trait clair). Autour, une bande assombrie montre les secteurs voisins (limites en tirets et noms indicatifs : Reims ACC, Luxembourg, Langen…), les terrains des alentours (Nancy-Essey, Étain, Ochey, Haguenau, Colmar, Baden-Baden… positions approximatives) et le trafic voisin, en gris et non contrôlable.

@@ -1,5 +1,5 @@
 /* Radar ATC — service worker : jeu jouable hors ligne, mises à jour récupérées dès qu'il y a du réseau. */
-const CACHE = 'radar-atc-v10';
+const CACHE = 'radar-atc-v11';
 const CORE = [
   './',
   './index.html',
