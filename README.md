@@ -107,6 +107,16 @@ Ces événements arrivent **au hasard** : certaines parties en ont, d'autres non
 - **Arrivées par STAR** : environ 7 arrivées sur 10 entrent sur une route (par exemple DIK1A : DIK → MTZ → IF) et descendent seules vers 5000 ft. À vous de les espacer, de les faire descendre et d'autoriser l'approche. Un cap ou une attente leur fait quitter la STAR.
 - **Remise de gaz** : bouton dans la fiche d'un avion établi en finale, ou appui long sur lui.
 
+## Données réelles de Metz-Nancy (cartes SIA)
+
+D'après les cartes SIA (SID RWY 22, STAR RWY ALL, RNP RWY 04) :
+- **Points de sortie** : DIK (nord), PHALO (sud-est), EPL (sud), MMD (nord-ouest), dans leur vraie direction.
+- **STAR** : DIK 3A, MMD 3J et EPL 3B vers MTZ, PHALO 3B vers GTQ, puis vers l'approche.
+- **SID** : DIK 6S et MMD 6S via MTZ, PHALO 6S via GTQ (piste 22).
+- **Piste 04** : approche RNP 04 avec IF IJL04 (14,7 NM) et FAF FJL04 (9,7 NM).
+- **Zone réglementée R 97** (3800 ft – FL065) au sud-est, près de MONCE, qui peut s'activer en cours de partie.
+- **Secteurs voisins** : TMA Luxembourg, Sarre, Strasbourg, Nancy et Étain.
+
 ## Trafic des alentours (comme Aurora)
 
 La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygone au trait clair). Autour, une bande assombrie montre les secteurs voisins (limites en tirets et noms indicatifs : Reims ACC, Luxembourg, Langen…), les terrains des alentours (Nancy-Essey, Étain, Ochey, Haguenau, Colmar, Baden-Baden… positions approximatives) et le trafic voisin, en gris et non contrôlable.

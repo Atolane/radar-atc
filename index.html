@@ -757,10 +757,14 @@ const AIRPORTS={
   afs:[['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]]]},
  LFJL:{code:'LFJL',name:'Metz-Nancy',full:'Metz-Nancy-Lorraine',rwy:219,num:'22',opp:'04',lenM:3050,app:'ILS 22',kind:'ILS',freq:'APP 119.125',unit:'Lorraine Approche',
   metar:'LFJL 22010KT 9999 SCT030 Q1013',ifD:10.6,ifName:'FAP 22',fafD:0,fafName:'',lat:[48,58,42],lon:[6,14,48],
-  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['LFJY',[49,1,32],[5,52,34]],['NANCY',[48,41,31],[6,11,4]]],
-  gates:{N:{name:'DIK',b:355},E:{name:'PHALO',b:108},S:{name:'EPL',b:188},W:{name:'MMD',b:275}},
+  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['GTQ',[49,1,24],[6,36,18]],['MONCE',[48,45,30],[6,23,48]],['LFJY',[49,1,32],[5,52,34]]],
+  gates:{N:{name:'DIK',b:355},E:{name:'PHALO',b:111},S:{name:'EPL',b:192},W:{name:'MMD',b:298}},
+  star:{N:['DIK 3A',['MTZ']],W:['MMD 3J',['MTZ']],S:['EPL 3B',['MTZ']],E:['PHALO 3B',['GTQ']]},
+  sid:{N:['DIK 6S',['MTZ']],W:['MMD 6S',['MTZ']],E:['PHALO 6S',['GTQ']]},
+  revApp:'RNP 04',revIf:'IJL04',revIfD:14.7,revFaf:'FJL04',revFafD:9.7,
+  mil:[{name:'R 97',x:2.3,y:8.2,w:9.5,h:6.8,bot:3800,top:6500}],
   poly:[[-.42,-1],[.55,-1],[1,-.5],[1,.45],[.7,1],[-.6,1],[-1,.68],[-1,-.6]],
-  nbr:[[0,'LUXEMBOURG'],[90,'SAARBRÜCKEN'],[180,'NANCY-OCHEY'],[270,'REIMS ACC']],
+  nbr:[[0,'TMA LUXEMBOURG'],[65,'TMA SARRE'],[140,'TMA STRASBOURG'],[215,'TMA NANCY'],[290,'TMA ETAIN']],
   afs:[['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]],['EDDR',[49,12,52],[7,6,32]]]},
  LFST:{code:'LFST',name:'Strasbourg',full:'Strasbourg-Entzheim',rwy:229,num:'23',opp:'05',lenM:2400,app:'ILS 23',kind:'ILS',freq:'APP 120.700',unit:'Strasbourg Approche',
   metar:'LFST 23008KT 9999 FEW040 Q1013',ifD:11.3,ifName:'IF 23',fafD:9,fafName:'FAP',lat:[48,32,31],lon:[7,38,4],
@@ -1089,6 +1093,7 @@ function clearTakeoff(p){
   toast(`${p.cs} : ${game.lastTOH&&game.time-game.lastTO<60?'turbulence de sillage, ':''}départs trop rapprochés · −20`,'warn');
  }
  Object.assign(p,{state:'fly',x:REND[0]+dirV(RWY)[0]*.2,y:REND[1]+dirV(RWY)[1]*.2,hdg:RWY,tHdg:RWY,alt:0,v:T.v*.45,auto:true,trail:[]});
+ const sd=!AP.rev&&AP.sid&&AP.sid[p.mission];if(sd&&sd[1].length){p.star=sd[1].slice();p.direct=p.star[0];p.sidN=sd[0]}
  game.lastTO=game.time;game.lastTOH=p.heavy?p.cs:null;if(r.lvl==='ok'){game.cleanTO=(game.cleanTO||0)+1;if(game.cleanTO>=5)unlock('deps')}
  p.rad={};radio(p,'nav',`décollage autorisé piste ${AP.num}, route ${GATES[p.mission].name}`);radio(p,'alt',`montez ${p.tAlt} ft`);
  SFX.ack();updatePanel();trafficT=1;
@@ -1154,11 +1159,13 @@ function spawnGate(kind){
  return null;
 }
 function starFor(gid){
+ if(AP.star&&AP.star[gid])return[...AP.star[gid][1],'IF'];
  const gb=GATES[gid].b;let best=null,bd=70;
  for(const f of FIXES){const d=Math.abs(adiff(f.b,gb));if(d<bd){bd=d;best=f}}
  return best?[best.n,'IF']:['IF'];
 }
-const starName=gid=>GATES[gid].name+(AP.rev?'1B':'1A');
+const starName=gid=>AP.star&&AP.star[gid]?AP.star[gid][0]:GATES[gid].name+(AP.rev?'1B':'1A');
+const routeName=p=>p.sidN?'SID '+p.sidN:'STAR '+starName(p.entry);
 const EMG={MAYDAY:["MAYDAY MAYDAY · {cs} carburant bas, priorité à l'atterrissage",'bad'],VIP:["{cs} vol VIP · priorité à l'atterrissage",'warn'],
  PANNE:['MAYDAY · {cs} panne moteur, 180 kt maximum, priorité','bad'],'MÉDICAL':["PAN PAN · {cs} passager malade, priorité à l'atterrissage",'warn']};
 function spawn(){
@@ -1187,7 +1194,7 @@ const RB=[[/^tournez à gauche cap /,'gauche cap '],[/^tournez à droite cap /,'
  [/^montez /,'monte '],[/^descendez /,'descend '],[/^maintenez /,'maintient '],[/^annulez l'autorisation d'approche$/,"annule l'approche"],
  [/^attente sur place, virages à droite$/,'en attente sur place, virages à droite'],[/^quittez l'attente, cap /,'quitte l\'attente, cap '],
  [/^réduisez /,'réduit '],[/^augmentez /,'augmente '],[/^remettez les gaz, cap /,'remise des gaz, cap '],
- [/^reprenez votre route vers /,'reprend la route '],[/^reprenez la STAR /,'reprend la STAR '],[/^route directe /,'direct '],[/^verticale IF, cap /,'cap ']];
+ [/^reprenez votre route vers /,'reprend la route '],[/^reprenez la (STAR|SID) /,'reprend la $1 '],[/^route directe /,'direct '],[/^verticale IF, cap /,'cap ']];
 function readback(p){
  let t=Object.values(p.rad).map(x=>{for(const[r,v]of RB)if(r.test(x))return x.replace(r,v);return x}).join(', ');
  return t.charAt(0).toUpperCase()+t.slice(1)+', '+p.cs;
@@ -1285,18 +1292,23 @@ function spawnStorm(){
 }
 function spawnMil(){
  const axis=(x,y,w,h,m)=>{for(const sg of[1,-1])for(let d=-1;d<=ILS_LEN+2;d+=.5){const px=sg*(THR[0]+UAPP[0]*d),py=sg*(THR[1]+UAPP[1]*d);if(px>x-m&&px<x+w+m&&py>y-m&&py<y+h+m)return true}return false};
+ if(AP.mil&&RNG()<.75){const d=pick1(AP.mil);
+  if([[d.x,d.y],[d.x+d.w,d.y],[d.x,d.y+d.h],[d.x+d.w,d.y+d.h]].every(([a,c])=>zInside(a,c,1))){
+   game.mil={...d,on:game.time+40,off:game.time+40+rand(100,160)};
+   toast(`Zone réglementée ${d.name} (${milLim(d)}) active dans 40 s : faites contourner, passer dessus ou dessous`,'warn');SFX.prio();buzz([60,40,60]);return true}}
  for(let k=0;k<40;k++){
   const w=rand(7,11),h=rand(5,8),x=rand(-halfW+5,halfW-5-w),y=rand(-halfH+5,halfH-5-h);
   if(Math.hypot(x+w/2,y+h/2)<Math.max(w,h)/2+6||axis(x,y,w,h,2.5))continue;
   if(![[x,y],[x+w,y],[x,y+h],[x+w,y+h]].every(([a,c])=>zInside(a,c,1)))continue;
   const top=pick1([5000,6000,7000]),name='TSA '+randi(21,29);
   game.mil={x,y,w,h,top,name,on:game.time+40,off:game.time+40+rand(100,160)};
-  toast(`Zone militaire ${name} (sol – ${top} ft) active dans 40 s : faites contourner ou passer au-dessus`,'warn');SFX.prio();buzz([60,40,60]);
+  toast(`Zone militaire ${name} (sol – ${fAlt(top)}) active dans 40 s : faites contourner ou passer au-dessus`,'warn');SFX.prio();buzz([60,40,60]);
   return true;
  }
  return false;
 }
-function inMil(p){const m=game.mil;return!!(m&&game.time>=m.on&&p.state==='fly'&&p.alt<=m.top+50&&p.x>m.x&&p.x<m.x+m.w&&p.y>m.y&&p.y<m.y+m.h)}
+const fAlt=a=>a>5000?'FL'+String(Math.round(a/100)).padStart(3,'0'):a+' ft',milLim=m=>`${m.bot?fAlt(m.bot):'SOL'} – ${fAlt(m.top)}`;
+function inMil(p){const m=game.mil;return!!(m&&game.time>=m.on&&p.state==='fly'&&p.alt<=m.top+50&&p.alt>=(m.bot||0)-50&&p.x>m.x&&p.x<m.x+m.w&&p.y>m.y&&p.y<m.y+m.h)}
 function windEvents(){
  const B=AIRPORTS[AP.code];
  if(!game.windPh&&game.time>=game.windT){
@@ -1310,7 +1322,8 @@ function windEvents(){
   setRunway(!AP.rev);game.windPh=0;game.lastTO=-99;game.lastTOH=null;
   for(const p of planes){if(p.dead||p.state!=='fly')continue;
    if(p.cleared){p.cleared=false;radio(p,'ils',`nouvelle piste ${AP.num}, prévoyez ${AP.app}`)}
-   if(p.star){p.star=starFor(p.entry);p.direct=p.star[0];radio(p,'nav','nouvelle STAR '+starName(p.entry))}
+   if(p.star&&p.entry){p.star=starFor(p.entry);p.direct=p.star[0];radio(p,'nav','nouvelle STAR '+starName(p.entry))}
+   else if(p.sidN){p.star=null;p.direct=null;p.sidN=null}
   }
   toast(`Piste ${AP.num} en service · ${AP.app}. Arrivées à reséquencer`,'arr');SFX.ils();
   game.windT=RNG()<.3?game.time+rand(240,420):1e9;
@@ -1318,7 +1331,7 @@ function windEvents(){
 }
 function milEvents(){
  if(game.mil){const m=game.mil;
-  if(!m.act&&game.time>=m.on){m.act=1;toast(`${m.name} active : interdite sous ${m.top} ft`,'bad');SFX.warn()}
+  if(!m.act&&game.time>=m.on){m.act=1;toast(`${m.name} active : interdite de ${milLim(m)}`,'bad');SFX.warn()}
   if(game.time>=m.off){toast(`${m.name} désactivée`,'ok');game.mil=null;game.milT=RNG()<.4?game.time+rand(120,300):1e9}
  }else if(game.time>=game.milT)game.milT=spawnMil()?1e9:game.time+10;
 }
@@ -1345,7 +1358,7 @@ function update(dt){
    if(g.along<-1||Math.abs(g.cross)>2.5)goAround(p,true);
    else{p.tHdg=n360(RWY-clamp(g.cross*35,-30,30));p.turnDir=0;p.tAlt=clamp(g.along*320,0,p.gsAlt)}
   }else if(p.hold){p.turnDir=1;p.tHdg=n360(p.hdg+90)}
-  else if(p.direct){
+  else if(p.direct&&!(p.sidN&&p.alt<1200)){
    const[fx,fy]=fixPos(p.direct),dd=Math.hypot(fx-p.x,fy-p.y),b=brg(p.x,p.y,fx,fy);
    if(dd<1||(dd<4&&Math.abs(adiff(b,p.hdg))>100)){
     const n=p.direct;p.direct=null;p.turnDir=0;
@@ -1594,7 +1607,7 @@ function render(now){
   ctx.save();ctx.strokeStyle=act?COL.red:COL.amber;ctx.lineWidth=1.5;ctx.setLineDash(act?[]:[7,5]);ctx.globalAlpha=act?.85:.8;ctx.strokeRect(x0,y0,w2,h2);ctx.setLineDash([]);
   if(act){ctx.save();ctx.beginPath();ctx.rect(x0,y0,w2,h2);ctx.clip();ctx.globalAlpha=.16;ctx.lineWidth=1.2;ctx.beginPath();for(let i=-h2;i<w2;i+=11){ctx.moveTo(x0+i,y0);ctx.lineTo(x0+i+h2,y0+h2)}ctx.stroke();ctx.restore()}
   ctx.globalAlpha=1;ctx.fillStyle=act?COL.red:COL.amber;ctx.font=`bold ${fs}px ${MONO}`;ctx.textAlign='left';ctx.textBaseline='top';
-  ctx.fillText(`${m.name} · SOL–${m.top} ft`,x0+5,y0+4);ctx.font=`${fs-1}px ${MONO}`;
+  ctx.fillText(`${m.name} · ${milLim(m)}`,x0+5,y0+4);ctx.font=`${fs-1}px ${MONO}`;
   ctx.fillText(act?`ACTIVE · ${mmss(Math.max(0,m.off-game.time))}`:`ACTIVE DANS ${Math.ceil(m.on-game.time)} s`,x0+5,y0+5+fs);
   ctx.restore();}
  // panne radar partielle (scénario)
@@ -1823,7 +1836,7 @@ function updatePanel(){
   const c=ils?{clr:1,alt:1,hdg:1,axe:1}:captureOk(p);
   setC(el.c1,'ok',!!c.alt);setC(el.c2,'ok',!!c.clr);setC(el.c3,'ok',!!c.hdg);setC(el.c4,'ok',!!c.axe);
   setT(el.bIls,ils?AP.app+' établi':'Autorisé '+AP.app);setC(el.bIls,'on',p.cleared&&!ils);setC(el.bIls,'est',ils);
-  setT(el.pStat,ils?`Établi ${AP.app} · alignement et descente automatiques`:p.star&&!p.hold?`STAR ${starName(p.entry)} → ${p.star.map(fixName).join(' → ')}${p.cleared?' · autorisé '+AP.app:''}.`:p.cleared?`Autorisé : rejoignez l'axe à 2000–3000 ft, < 45° du ${pad3(RWY)}°.`:`Donnez « Autorisé ${AP.app} » puis amenez-le vers l'axe.`);
+  setT(el.pStat,ils?`Établi ${AP.app} · alignement et descente automatiques`:p.star&&!p.hold?`${routeName(p)} → ${p.star.map(fixName).join(' → ')}${p.cleared?' · autorisé '+AP.app:''}.`:p.cleared?`Autorisé : rejoignez l'axe à 2000–3000 ft, < 45° du ${pad3(RWY)}°.`:`Donnez « Autorisé ${AP.app} » puis amenez-le vers l'axe.`);
   setT(el.bDirect,'Direct '+AP.ifName);setC(el.bDirect,'on',p.direct==='IF');
  }else{
   const gn=GATES[p.mission].name;
@@ -1850,7 +1863,7 @@ function doUndo(){
  if(deaf(p)){toast(`${p.cs} ne répond pas (sans radio)`,'warn');return}
  const ch=k=>p[k]!==u.s[k],nav=['tHdg','turnDir','auto','direct','hold'].some(ch),alt=ch('tAlt'),spd=ch('tKt'),ils=ch('cleared');
  const nav2=nav||ch('star');Object.assign(p,u.s);if(p.star)p.star=p.star.slice();
- if(nav2){if(p.hold)radio(p,'nav','attente sur place, virages à droite');else if(p.star)radio(p,'nav','reprenez la STAR '+starName(p.entry));else if(p.direct)radio(p,'nav','direct '+fixName(p.direct));else if(p.auto&&p.mission!=='ARR')radio(p,'nav','route directe '+GATES[p.mission].name);else sayHeading(p)}
+ if(nav2){if(p.hold)radio(p,'nav','attente sur place, virages à droite');else if(p.star)radio(p,'nav','reprenez la '+routeName(p));else if(p.direct)radio(p,'nav','direct '+fixName(p.direct));else if(p.auto&&p.mission!=='ARR')radio(p,'nav','route directe '+GATES[p.mission].name);else sayHeading(p)}
  if(alt)sayAlt(p);if(spd)sayKt(p);if(ils)radio(p,'ils',p.cleared?'autorisé '+AP.app:"annulez l'autorisation d'approche");
  SFX.ack();toast(`${p.cs} : instruction annulée`,'arr');updatePanel();
 }
@@ -1902,8 +1915,8 @@ const metarTxt=(dir,kt)=>AP.metar0.replace(/\b\d{5}KT\b/,pad3(dir)+String(kt).pa
 /* changement de piste : 23 <-> 05 (approche RNP sur la piste inverse) */
 function setRunway(rev){
  const B=AIRPORTS[AP.code];AP.rev=!!rev;
- if(rev)Object.assign(AP,{rwy:n360(B.rwy+180),num:B.opp,opp:B.num,app:'RNP '+B.opp,kind:'RNP',ifName:'IF '+B.opp,fafD:0,fafName:''});
- else Object.assign(AP,{rwy:B.rwy,num:B.num,opp:B.opp,app:B.app,kind:B.kind,ifName:B.ifName,fafD:B.fafD,fafName:B.fafName});
+ if(rev){const ap=B.revApp||'RNP '+B.opp;Object.assign(AP,{rwy:n360(B.rwy+180),num:B.opp,opp:B.num,app:ap,kind:ap.split(' ')[0],ifName:B.revIf||'IF '+B.opp,ifD:B.revIfD||B.ifD,fafD:B.revFafD||0,fafName:B.revFaf||''})}
+ else Object.assign(AP,{rwy:B.rwy,num:B.num,opp:B.opp,app:B.app,kind:B.kind,ifName:B.ifName,ifD:B.ifD,fafD:B.fafD,fafName:B.fafName});
  rwyGeo();AP.wind=rev?n360(B.rwy+180):B.rwy;AP.metar=metarTxt(AP.wind,AP.windKt||8);$('metar').textContent=AP.metar;
  const bs=$('brandSub');bs.textContent=bs.textContent.replace(/RWY \S+/,'RWY '+AP.num);apTexts();
  if(W)buildBg();
@@ -1949,7 +1962,7 @@ function statusOf(p){
  if(p.ho)return['Transfert à accepter','c'];if(p.alert===2)return['TCAS','r'];if(p.inMil)return['Zone '+(game.mil?game.mil.name:'militaire'),'r'];if(p.wake)return['Sillage '+p.wake.gap.toFixed(1)+' NM','a'];if(p.state==='ground')return['Au sol '+mmss(p.wait),p.wait>90?'r':'a'];if(deaf(p))return['Sans radio '+mmss(p.nordo-game.time),'r'];if(p.state==='ils')return[AP.app,'g'];
  if(p.prio&&game.time<=p.prio.dl)return[p.prio.type+' '+Math.ceil(p.prio.dl-game.time)+'s','p'];
  if(p.hold)return['Attente','a'];if(p.inCb)return['Turbulences','a'];if(p.cleared)return['Autorisé '+AP.kind,'c'];
- if(p.star)return['STAR '+starName(p.entry),'c'];if(p.direct)return['Direct '+fixName(p.direct),'c'];if(p.auto)return['Route auto','c'];return['',''];
+ if(p.star)return[routeName(p),'c'];if(p.direct)return['Direct '+fixName(p.direct),'c'];if(p.auto)return['Route auto','c'];return['',''];
 }
 const misOf=p=>p.mission==='ARR'?'ARR':(p.kind==='DEP'?'DEP':'OUT')+' → '+GATES[p.mission].name;
 const fuelCls=p=>p.fuel<22?'crit':p.fuel<50?'low':'';
