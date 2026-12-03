@@ -153,6 +153,15 @@ La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygon
 
 Quatre situations avec un objectif et un temps limité, sur l'aérodrome choisi : **Rush du matin** (10 posés en 10 min), **Brouillard** (approches seulement, 4 NM en finale, 8 posés en 8 min), **Panne radar partielle** (un quart de l'écran sans étiquettes, 8 min sans TCAS), **Journée agitée** (vent et zone militaire garantis, 800 points en 10 min). Les scénarios réussis sont cochés.
 
+## Sur téléphone
+
+Un affichage simplifié s'active tout seul sur téléphone (désactivable dans Réglages → « Affichage sur téléphone ») :
+- **Toucher un avion ouvre le menu rapide** autour de lui (Autorisé, Direct, Attente, ±1000 ft, Remise de gaz, Autorisé décollage) ; la fiche complète est dans « Fiche ». Glisser depuis l'avion donne toujours un cap.
+- **Étiquettes sur une ligne** (indicatif et niveau) ; l'étiquette complète s'affiche pour l'avion sélectionné.
+- **Radar épuré** : sans graduations, noms des secteurs voisins ni terrains alentour.
+- **Messages sur une seule ligne en bas**, au-dessus de la radio, au lieu de cartes par-dessus le radar.
+- **Zones de toucher plus grandes** et **un avion de moins** en même temps (sauf défi du jour, scénarios et tutoriel, pour que tout le monde joue la même chose).
+
 ## Confort et réglages
 
 - **Appui long sur un avion** (ou clic droit) : menu rapide en cercle autour de l'avion (approche, direct, attente, ±1000 ft, fiche).
