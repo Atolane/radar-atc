@@ -126,6 +126,20 @@ D'après la carte RNP A RWY 23 et la VAC :
 - **Zone R 45 N3** au nord (environ 1700 à 3600 ft, soit 800 à 2700 ft sol), qui peut s'activer.
 - **Secteurs voisins** : TMA Lorraine, TMA Étain, CTR Ochey.
 
+## Données réelles de Strasbourg (cartes SIA)
+
+D'après la STAR RNAV RWY 23, la SID RNAV RWY 23, l'approche INA RNAV ILS 05 et la VAC :
+- **Fréquence** : Strasbourg Approche 120.410.
+- **Points de sortie** : STG48, SB052, TL053 (coordonnées AIP) et **POGOL** à l'ouest.
+- **STAR EPL 1C** pour les arrivées de l'ouest, via l'IAF BERUG.
+- **SID POGOL 8Z** via OBORN pour les départs vers l'ouest.
+- **Piste 05** : ILS 05, avec IF LOPSU (ramené à 15,5 NM au lieu de 17,3 pour tenir à l'écran).
+- **Secteurs voisins** : TMA Phalsbourg, Baden, Karlsruhe, SIV Bâle et TMA 2 Strasbourg.
+
+Les autres arrivées et départs de Strasbourg sont guidés au radar, faute de carte RNAV publiée pour ces directions dans les documents fournis.
+
+À Chambley, l'approche IFR est assurée par Lorraine Approche (119.125), comme sur la carte RNP A 23 ; 120.405 est la fréquence d'auto-information de l'aérodrome.
+
 ## Trafic des alentours (comme Aurora)
 
 La zone de contrôle a une forme de secteur propre à chaque aérodrome (polygone au trait clair). Autour, une bande assombrie montre les secteurs voisins (limites en tirets et noms indicatifs : Reims ACC, Luxembourg, Langen…), les terrains des alentours (Nancy-Essey, Étain, Ochey, Haguenau, Colmar, Baden-Baden… positions approximatives) et le trafic voisin, en gris et non contrôlable.

@@ -582,13 +582,14 @@ html[data-cb="1"][data-mode=day] .fr.arr .ms,html[data-cb="1"][data-mode=day] .t
   <h2>Règles du jeu</h2>
   <div class="rules">
    <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#22C55E"/></svg>Arrivées « ARR »</h3><p id="ruleArr"></p></div>
-   <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#E2E8F0"/></svg>Départs « DEP »</h3><p>Ils attendent au point d'arrêt : touchez-les, puis « <b>Autorisé décollage</b> » (touche <kbd>T</kbd>) quand aucune arrivée n'est à moins de 3 NM et que le départ précédent est parti depuis 20 s. Ensuite ils suivent seuls leur route.</p></div>
+   <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#E2E8F0"/></svg>Départs « DEP »</h3><p>Ils attendent au point d'arrêt : touchez-les, puis « <b>Autorisé décollage</b> » (touche <kbd>T</kbd>) quand aucune arrivée n'est à moins de 3 NM et que le départ précédent est parti depuis 20 s. Ensuite ils suivent seuls leur route (leur SID quand elle existe). Derrière un gros porteur, attendez 60 s.</p></div>
    <div class="rule"><h3><svg width="16" height="16" viewBox="-9 -9 18 18"><path d="M0-8.2C.9-8.2 1.3-7 1.3-5.8V-2.2L7.6 1.6V3.3L1.3 1.4V5.2L3.4 6.9V8.2L0 7.3-3.4 8.2V6.9L-1.3 5.2V1.4L-7.6 3.3V1.6L-1.3-2.2V-5.8C-1.3-7-.9-8.2 0-8.2Z" fill="#93C5FD"/></svg>Transits « OUT »</h3><p>Faites-les sortir par leur point de sortie, nommé sur le bord de l'écran. Le bouton « Route » les y envoie directement. Mauvaise sortie : pénalité.</p></div>
    <div class="rule"><h3>Commandes</h3><p>Touchez un avion : cap, altitude, vitesse, <b>Attente (Hold)</b> pour le faire tourner sur place. Glissez depuis l'avion pour un cap, ou relâchez sur une balise (<span id="ruleFix"></span>) pour un direct. Pincez ou molette pour zoomer, glissez le fond pour vous déplacer. <kbd>←</kbd><kbd>→</kbd> cap, <kbd>↑</kbd><kbd>↓</kbd> altitude, <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> vitesse, <kbd>+</kbd><kbd>−</kbd> ±10 kt, <kbd>C</kbd> approche, <kbd>H</kbd> attente, <kbd>J</kbd> journal, <kbd>Tab</kbd> suivant, <kbd>Espace</kbd> pause.</p></div>
    <div class="rule"><h3 style="color:#FCA5A5">Séparation</h3><p>3 NM ou 1000 ft minimum. En dessous : alerte TCAS rouge et points perdus. Collision ou panne sèche : fin de partie. Sous 1500 ft près de la piste, c'est la tour qui gère.</p></div>
    <div class="rule"><h3>Score</h3><p>Atterrissage +100 (+ bonus carburant), départ ou transit sorti par le bon point +80, demi-tour d'une arrivée −20, mauvaise sortie −60, décollage avec une arrivée en finale −50, départ qui attend plus de 1:30 −0,4/s, conflit −5 par seconde.</p></div>
    <div class="rule"><h3 style="color:#F472B6"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#F472B6" stroke-width="1.6"/></svg>Vols prioritaires</h3><p>MAYDAY (carburant à 35 %), PANNE moteur (180 kt max, montée lente), MÉDICAL ou VIP : posé avant la fin du compte à rebours, +200 au lieu de +100. NORDO (7600) : sans radio un moment, il n'obéit pas, contournez-le.</p></div>
    <div class="rule"><h3 style="color:#C4B5FD"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="rgba(167,139,250,.45)"/></svg>Orages</h3><p>Une cellule orageuse (CB) dérive lentement sur le radar. Chaque avion dedans subit des turbulences : −2 points par seconde. Contournez-la.</p></div>
+   <div class="rule"><h3>Routes et événements</h3><p>Des arrivées suivent seules leur <b>STAR</b> ou transition publiée, des départs leur <b>SID</b> (affichées dans la liste) ; un cap ou une attente les en fait sortir. <b>Sillage</b> : 5 NM en finale derrière un gros porteur (marqué H), 60 s au décollage. <b>Zones réglementées</b> : respectez plancher et plafond, sinon −3/s. Le <b>vent</b> peut faire changer de piste (annoncé 1 min avant, sauf à Chambley). Le <b>trafic gris</b> hors du secteur ne se commande pas ; en Expert, touchez un avion entrant pour accepter son transfert.</p></div>
    <div class="rule"><h3>Secteur propre ×1.5</h3><p>Trois vols posés ou sortis d'affilée sans alerte TCAS, demi-tour ni mauvaise sortie activent ×1.5 sur tous les points, tant que le secteur reste propre.</p></div>
   </div>
   <div class="cta"><button class="big" id="rlClose">Fermer</button></div>
@@ -748,7 +749,7 @@ let RWY=230,APP=50,RWY_LEN=2.4;const ILS_LEN=16,CAP_MIN=1.5,CAP_MAX=14,CAP_W=1.5
 let UAPP=[0,1],NAPP=[1,0],THR=[0,0],REND=[0,0],IF_D=10,IFP=[0,0],AP=null;
 /* Données réelles (AIP France) : orientation vraie de la piste, longueur, points d'approche et points de report */
 const AIRPORTS={
- LFJY:{code:'LFJY',name:'Chambley',full:'Chambley-Bussières',rwy:230,num:'23L',opp:'05R',lenM:2095,app:'RNP A 23',kind:'RNP',freq:'A/A 120.405',unit:'Chambley',norev:true,
+ LFJY:{code:'LFJY',name:'Chambley',full:'Chambley-Bussières',rwy:230,num:'23L',opp:'05R',lenM:2095,app:'RNP A 23',kind:'RNP',freq:'APP 119.125',unit:'Lorraine Approche',norev:true,
   metar:'LFJY 23008KT 9999 FEW035 Q1013',ifD:9.3,ifName:'IJY23',fafD:5.3,fafName:'FJY23',lat:[49,1,32],lon:[5,52,34],
   fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['JY400',[49,12,55.1],[5,40,24.2]],['JY402',[49,12,24.8],[5,49,57.6]],['JY404',[49,11,48.8],[6,3,2]]],
   gates:{N:{name:'DIK',b:20},E:{name:'PHALO',b:107},S:{name:'EPL',b:162},W:{name:'MMD',b:308}},
@@ -756,10 +757,10 @@ const AIRPORTS={
   mil:[{name:'R 45 N3',x:-18,y:-21,w:24,h:4,bot:1700,top:3600}],
   poly:[[-.62,-1],[.3,-1],[.8,-.72],[1,-.1],[1,.62],[.55,1],[-.45,1],[-1,.55],[-1,-.45]],
   nbr:[[0,'TMA 3 LORRAINE'],[80,'TMA 1 LORRAINE'],[170,'CTR OCHEY'],[265,'TMA ETAIN']],
-  afs:[['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]]]},
+  afs:[['LFJL',[48,58,42],[6,14,48]],['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]]]},
  LFJL:{code:'LFJL',name:'Metz-Nancy',full:'Metz-Nancy-Lorraine',rwy:219,num:'22',opp:'04',lenM:3050,app:'ILS 22',kind:'ILS',freq:'APP 119.125',unit:'Lorraine Approche',
   metar:'LFJL 22010KT 9999 SCT030 Q1013',ifD:10.6,ifName:'FAP 22',fafD:0,fafName:'',lat:[48,58,42],lon:[6,14,48],
-  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['GTQ',[49,1,24],[6,36,18]],['MONCE',[48,45,30],[6,23,48]],['LFJY',[49,1,32],[5,52,34]]],
+  fixes:[['MTZ',[49,16,34.1],[6,12,31.0]],['GTQ',[49,1,24],[6,36,18]],['MONCE',[48,45,30],[6,23,48]]],
   gates:{N:{name:'DIK',b:355},E:{name:'PHALO',b:111},S:{name:'EPL',b:192},W:{name:'MMD',b:298}},
   star:{N:['DIK 3A',['MTZ']],W:['MMD 3J',['MTZ']],S:['EPL 3B',['MTZ']],E:['PHALO 3B',['GTQ']]},
   sid:{N:['DIK 6S',['MTZ']],W:['MMD 6S',['MTZ']],E:['PHALO 6S',['GTQ']]},
@@ -767,13 +768,16 @@ const AIRPORTS={
   mil:[{name:'R 97',x:2.3,y:8.2,w:9.5,h:6.8,bot:3800,top:6500}],
   poly:[[-.42,-1],[.55,-1],[1,-.5],[1,.45],[.7,1],[-.6,1],[-1,.68],[-1,-.6]],
   nbr:[[0,'TMA LUXEMBOURG'],[65,'TMA SARRE'],[140,'TMA STRASBOURG'],[215,'TMA NANCY'],[290,'TMA ETAIN']],
-  afs:[['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]],['EDDR',[49,12,52],[7,6,32]]]},
- LFST:{code:'LFST',name:'Strasbourg',full:'Strasbourg-Entzheim',rwy:229,num:'23',opp:'05',lenM:2400,app:'ILS 23',kind:'ILS',freq:'APP 120.700',unit:'Strasbourg Approche',
+  afs:[['LFJY',[49,1,32],[5,52,34]],['LFSN',[48,41,32],[6,13,3]],['LFQE',[49,13,38],[5,40,19]],['LFSO',[48,34,59],[5,57,17]],['ELLX',[49,37,24],[6,12,40]],['EDDR',[49,12,52],[7,6,32]]]},
+ LFST:{code:'LFST',name:'Strasbourg',full:'Strasbourg-Entzheim',rwy:229,num:'23',opp:'05',lenM:2400,app:'ILS 23',kind:'ILS',freq:'APP 120.410',unit:'Strasbourg Approche',
   metar:'LFST 23008KT 9999 FEW040 Q1013',ifD:11.3,ifName:'IF 23',fafD:9,fafName:'FAP',lat:[48,32,31],lon:[7,38,4],
-  fixes:[['STB28',[48,43,8.0],[7,33,11.5]],['STS40',[48,34,20.9],[7,18,8.7]],['TL054',[48,16,25.9],[7,51,28.2]]],
-  gates:{N:{name:'STG48',ll:[[48,53,22.3],[7,5,31.4]]},E:{name:'SB052',ll:[[48,53,43.52],[8,11,22.29]]},S:{name:'TL053',ll:[[48,16,38.5],[7,45,13.1]]},W:{name:'ST820',ll:[[48,30,28.5],[6,42,40.0]]}},
+  fixes:[['STB28',[48,43,8.0],[7,33,11.5]],['STS40',[48,34,20.9],[7,18,8.7]],['TL054',[48,16,25.9],[7,51,28.2]],['BERUG',[48,37,24],[6,55,42]],['OBORN',[48,28,12],[7,18,0]]],
+  gates:{N:{name:'STG48',ll:[[48,53,22.3],[7,5,31.4]]},E:{name:'SB052',ll:[[48,53,43.52],[8,11,22.29]]},S:{name:'TL053',ll:[[48,16,38.5],[7,45,13.1]]},W:{name:'POGOL',ll:[[48,25,18],[6,52,42]]}},
+  star:{W:['EPL 1C',['BERUG']]},
+  sid:{W:['POGOL 8Z',['OBORN']]},
+  revApp:'ILS 05',revIf:'LOPSU',revIfD:15.5,revFaf:'',revFafD:0,
   poly:[[-.72,-1],[.62,-1],[1,-.55],[.9,.3],[1,.72],[.38,1],[-.62,1],[-1,.42],[-1,-.62]],
-  nbr:[[350,'LANGEN'],[85,'RHEIN'],[180,'BÂLE APP'],[275,'REIMS ACC']],
+  nbr:[[345,'TMA PHALSBOURG'],[50,'TMA BADEN'],[115,'TMA KARLSRUHE'],[195,'SIV BÂLE'],[265,'TMA 2 STRASBOURG']],
   afs:[['LFGC',[48,33,17],[7,46,41]],['LFSH',[48,47,40],[7,49,4]],['EDSB',[48,46,46],[8,4,49]],['LFGA',[48,6,35],[7,21,33]],['LFQP',[48,46,7],[7,12,1]]]}};
 const dms=a=>a[0]+a[1]/60+a[2]/3600;
 const SEP_H=3,TA_H=5,SEP_V=1000,COL_H=.6,COL_V=400,GATE_HALF=7,ALT_MIN=2000,ALT_MAX=10000,KT=400;
@@ -983,7 +987,7 @@ function buildBg(){
   // terrains alentour
   b.save();b.font=F(500,fs-1.5);b.textAlign='left';
   for(const a of AFS){if(a.n===AP.code||FIXES.some(f=>f.n===a.n))continue;
-   const u=dirV(a.b),vis=Math.min(u[0]?Math.abs(halfW*ZK/u[0]):1e9,u[1]?Math.abs(halfH*ZK/u[1]):1e9)-1.5,d=Math.min(a.d,vis),[sx,sy]=toS(u[0]*d,u[1]*d);
+   const u=dirV(a.b),vis=Math.min(u[0]?Math.abs(halfW*ZK/u[0]):1e9,u[1]?Math.abs(halfH*ZK/u[1]):1e9)-1.5;if(a.d>vis)continue;const d=a.d,[sx,sy]=toS(u[0]*d,u[1]*d);
    b.globalAlpha=.6;b.strokeStyle=COL.mute;b.fillStyle=COL.mute;b.lineWidth=1.2;
    b.beginPath();b.arc(sx,sy,3.2,0,Math.PI*2);b.stroke();b.beginPath();b.moveTo(sx-4.5,sy+2.2);b.lineTo(sx+4.5,sy-2.2);b.stroke();
    b.globalAlpha=.55;b.fillText(a.n,sx+7,sy+.5)}
@@ -2281,7 +2285,7 @@ const TUTO=[
  {t:()=>`Donnez-lui l'autorisation d'approche : bouton « Autorisé ${AP.app} » (ou touche C).`,ok:()=>tu.a.cleared},
  {enter:()=>select(null),t:()=>`Glissez depuis l'avion ${versW(RWY-30)} jusqu'à ce que le vecteur devienne vert (cap ${pad3(n360(RWY-30))}°), puis relâchez : il va rejoindre l'axe.`,ok:()=>!tu.a.hold&&Math.abs(adiff(tu.a.tHdg,RWY))<CAP_HDG&&!!ilsIntercept(tu.a.x,tu.a.y,tu.a.tHdg)},
  {t:()=>`Parfait. Il rejoint l'axe ${AP.app} en pointillés : il va s'aligner, ralentir et descendre tout seul. Patientez…`,ok:()=>tu.a.state==='ils'||tu.a.dead},
- {t:()=>`Établi sur l'${AP.kind} ! Il se pose tout seul. Patientez jusqu'à l'atterrissage…`,ok:()=>tu.a.dead},
+ {t:()=>`Établi sur l'axe ${AP.app} ! Il se pose tout seul. Patientez jusqu'à l'atterrissage…`,ok:()=>tu.a.dead},
  {t:"Bien posé ! Un départ attend au point d'arrêt, près de la piste. Touchez BAW45 (sur le radar ou dans la liste de trafic), puis « Autorisé décollage ».",enter:()=>{tu.d=spawnDep({cs:'BAW45',dest:'N'});tu.d.code='A320';planes.push(tu.d);SFX.spawn()},ok:()=>tu.d&&tu.d.state==='fly'},
  {t:()=>`Il décolle et suit seul sa route vers ${GATES.N.name}. En jeu, n'intervenez que s'il risque de croiser quelqu'un. Vous êtes prêt !`,end:true}
 ];
